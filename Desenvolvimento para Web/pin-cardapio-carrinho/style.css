@@ -1,11 +1,11 @@
 :root {
-  --fundo: #fff8f0;
+  --fundo: #faf5ee;
   --texto: #1f2937;
   --suave: #4b5563;
-  --principal: #c2410c;
-  --principal-escuro: #9a3412;
+  --principal: #7a4a2b;
+  --principal-escuro: #54301b;
   --card: #ffffff;
-  --borda: #e7d9c8;
+  --borda: #e4d6c5;
   --ok: #166534;
   --erro: #b91c1c;
   --raio: 12px;
@@ -158,8 +158,25 @@ textarea {
   border-radius: var(--raio);
 }
 
+.cartao-foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: var(--borda);
+}
+
+/* Se a foto não carregar, o emoji do item ocupa o lugar dela. */
 .cartao-emoji {
-  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background-color: var(--borda);
+  font-size: 3rem;
   line-height: 1;
 }
 

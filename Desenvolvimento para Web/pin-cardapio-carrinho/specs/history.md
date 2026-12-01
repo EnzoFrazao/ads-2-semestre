@@ -9,5 +9,10 @@
 
 ## 2026-12-01 — publicação no GitHub Pages
 
-- O app entra no workflow `ci-cd.yml` e passa a ser servido em `/cantina-dev/`, para o QR code do
-  slide final.
+- O app entra no workflow `ci-cd.yml` e passa a ser servido no Pages, para o QR code do slide final.
+
+## 2026-12-01 — OxyCantina
+
+- O projeto vira a OxyCantina: cafeteria que entrega só no Oxygeni Hub, com fotos reais (Unsplash),
+  campo "Entregar em" (Sala Incode, Sala Alpha, Casulo, Apple Lab, Reset) e novo caminho no Pages,
+  `/oxycantina/`. Testes passaram de 32 para 45.

@@ -1,12 +1,17 @@
-# Cantina Dev · cardápio com carrinho
+# OxyCantina · cafeteria do Oxygeni Hub
 
-Aplicação criada para a defesa do **Desafio dos Pins TechX** (Desenvolvimento Web: HTML, CSS e
-JavaScript). Cardápio fictício com filtro, busca, carrinho e finalização de pedido. Sem frameworks
-e sem dependências.
+Painel de pedidos de uma cafeteria que **só entrega dentro do Oxygeni Hub**. Criado para a defesa do
+**Desafio dos Pins TechX** (Desenvolvimento Web: HTML, CSS e JavaScript). Itens e preços fictícios;
+sem frameworks e sem dependências.
+
+- Cardápio com foto, filtro por categoria (cafés, salgados, doces, bebidas) e busca.
+- Carrinho com total, que sobrevive ao recarregar a página.
+- Forma de receber: retirada no balcão ou **entrega**. Na entrega aparece o campo "Entregar em", com os
+  locais do Hub: Sala Incode, Sala Alpha, Casulo, Apple Lab e Reset.
 
 ## No ar
 
-https://enzofrazao.github.io/ads-2-semestre/cantina-dev/
+https://enzofrazao.github.io/ads-2-semestre/oxycantina/
 
 Publicado pelo GitHub Pages quando a pasta muda na `main` (workflow `.github/workflows/ci-cd.yml`).
 
@@ -21,7 +26,7 @@ Publicado pelo GitHub Pages quando a pasta muda na `main` (workflow `.github/wor
 npm test
 ```
 
-Roda os testes das funções de `logica.js` com `node --test` (Node 22 ou superior).
+Roda os testes de `logica.js` e dos dados (`dados.js`) com `node --test` (Node 22 ou superior).
 
 ## Arquivos
 
@@ -29,10 +34,11 @@ Roda os testes das funções de `logica.js` com `node --test` (Node 22 ou superi
 |---|---|
 | `index.html` | Estrutura da página (HTML5 semântico, formulário com validação nativa) |
 | `style.css` | Aparência: Flexbox, Grid e `@media` (uma coluna no celular, duas a partir de 900 px) |
-| `dados.js` | Array de objetos com os produtos |
-| `logica.js` | Funções puras do carrinho (testadas) |
+| `dados.js` | Arrays de objetos: produtos e locais de entrega |
+| `logica.js` | Funções puras do carrinho e do pedido (testadas) |
 | `app.js` | Eventos e atualização da página (DOM) |
-| `test/logica.test.js` | Testes automáticos da lógica |
+| `fotos/` | Fotos dos itens (Unsplash; veja `fotos/CREDITOS.md`) |
+| `test/` | Testes automáticos da lógica e dos dados |
 
 ## Conceitos do curso aplicados
 
@@ -47,4 +53,5 @@ Roda os testes das funções de `logica.js` com `node --test` (Node 22 ou superi
 | Decisão (`if`) e validação | `validarPedido`, `app.js` |
 | DOM (`createElement`, `textContent`, `replaceChildren`) | `app.js` |
 | Eventos e event delegation | `app.js` (listeners em `#categorias`, `#lista-produtos`, `#itens-carrinho`) |
+| Mostrar e esconder campos conforme a escolha | `atualizarCampoLocal` em `app.js` |
 | `localStorage` e JSON com `try/catch` | `carregarCarrinho`, `salvarCarrinho`, `lerCarrinhoSalvo` |

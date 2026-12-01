@@ -80,14 +80,26 @@ function lerCarrinhoSalvo(texto) {
   }
 }
 
-function validarPedido({ nome, carrinho }) {
+function validarPedido({ nome, carrinho, tipo = "retirada", local = "", locais = [] }) {
   if (carrinho.length === 0) {
     return { ok: false, erro: "Seu carrinho está vazio." };
   }
   if (nome.trim().length < 3) {
     return { ok: false, erro: "Informe seu nome (mínimo 3 letras)." };
   }
+  // A entrega só vale para os locais do Oxygeni Hub.
+  if (tipo === "entrega" && !locais.includes(local)) {
+    return { ok: false, erro: "Escolha o local de entrega." };
+  }
   return { ok: true };
+}
+
+function descreverEntrega(tipo, local) {
+  return tipo === "entrega" ? `entrega em ${local}` : "retirada no balcão";
+}
+
+function montarConfirmacao({ nome, quantidade, total, tipo, local }) {
+  return `Pedido de ${nome} confirmado: ${quantidade} item(ns), ${total}, ${descreverEntrega(tipo, local)}.`;
 }
 
 // No Node (testes) exporta as funções; no navegador elas já ficam disponíveis como globais.
@@ -103,5 +115,7 @@ if (typeof module !== "undefined" && module.exports) {
     contarItens,
     lerCarrinhoSalvo,
     validarPedido,
+    descreverEntrega,
+    montarConfirmacao,
   };
 }

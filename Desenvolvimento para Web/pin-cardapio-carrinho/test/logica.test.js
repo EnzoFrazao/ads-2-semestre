@@ -188,3 +188,55 @@ test("validarPedido recusa nome curto", () => {
 test("validarPedido aceita nome e carrinho válidos", () => {
   assert.deepEqual(L.validarPedido({ nome: "Enzo", carrinho: [{ id: "pudim", qtd: 1 }] }), { ok: true });
 });
+
+// ===== entrega no Oxygeni Hub =====
+
+const locais = ["Sala Incode", "Sala Alpha", "Casulo", "Apple Lab", "Reset"];
+const umItem = [{ id: "pudim", qtd: 1 }];
+
+test("validarPedido exige local quando a forma é entrega", () => {
+  assert.deepEqual(L.validarPedido({ nome: "Enzo", carrinho: umItem, tipo: "entrega", local: "", locais }), {
+    ok: false,
+    erro: "Escolha o local de entrega.",
+  });
+});
+
+test("validarPedido recusa entrega em local que não existe", () => {
+  assert.deepEqual(L.validarPedido({ nome: "Enzo", carrinho: umItem, tipo: "entrega", local: "Cobertura", locais }), {
+    ok: false,
+    erro: "Escolha o local de entrega.",
+  });
+});
+
+test("validarPedido aceita entrega em um local do Hub", () => {
+  assert.deepEqual(L.validarPedido({ nome: "Enzo", carrinho: umItem, tipo: "entrega", local: "Casulo", locais }), { ok: true });
+});
+
+test("validarPedido não exige local na retirada", () => {
+  assert.deepEqual(L.validarPedido({ nome: "Enzo", carrinho: umItem, tipo: "retirada", local: "", locais }), { ok: true });
+});
+
+test("validarPedido checa o carrinho e o nome antes do local", () => {
+  assert.equal(L.validarPedido({ nome: "Enzo", carrinho: [], tipo: "entrega", local: "", locais }).erro, "Seu carrinho está vazio.");
+  assert.equal(L.validarPedido({ nome: "Al", carrinho: umItem, tipo: "entrega", local: "", locais }).erro, "Informe seu nome (mínimo 3 letras).");
+});
+
+// ===== descreverEntrega e montarConfirmacao =====
+
+test("descreverEntrega fala em retirada no balcão", () => {
+  assert.equal(L.descreverEntrega("retirada", ""), "retirada no balcão");
+});
+
+test("descreverEntrega diz onde será a entrega", () => {
+  assert.equal(L.descreverEntrega("entrega", "Sala Alpha"), "entrega em Sala Alpha");
+});
+
+test("montarConfirmacao resume o pedido de entrega", () => {
+  const texto = L.montarConfirmacao({ nome: "Enzo", quantidade: 3, total: "R$ 64,40", tipo: "entrega", local: "Apple Lab" });
+  assert.equal(texto, "Pedido de Enzo confirmado: 3 item(ns), R$ 64,40, entrega em Apple Lab.");
+});
+
+test("montarConfirmacao resume o pedido de retirada", () => {
+  const texto = L.montarConfirmacao({ nome: "Enzo", quantidade: 1, total: "R$ 6,00", tipo: "retirada", local: "" });
+  assert.equal(texto, "Pedido de Enzo confirmado: 1 item(ns), R$ 6,00, retirada no balcão.");
+});
