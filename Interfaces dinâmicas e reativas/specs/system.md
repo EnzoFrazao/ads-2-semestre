@@ -1,0 +1,51 @@
+# Sistema implementado
+
+**Última verificação:** 2026-12-01
+**Referência:** `working-tree`
+
+## Finalidade e unidade executável
+
+Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-*/` com o próprio
+`package.json`. Não há código compartilhado nem workspace: cada pasta roda sozinha.
+
+| Pasta | Entrega | Assunto |
+|---|---|---|
+| `entrega1-react-componentes` | 1 (Sem. 08) | JSX, componentes, props, Fragment, listas |
+| `entrega2-design-system-tailwind` | 2 (Sem. 09) | Button, Badge, Input, Card, Alert com Tailwind |
+| `entrega3-carrinho-usestate` | 3 (Sem. 10) | `useState`, imutabilidade, checkout com validação |
+| `entrega4-gerenciador-tarefas` | 4 (Sem. 11) | Lifting state up, `useEffect`, cleanup |
+| `entrega5-react-router-spa` | 5 (Sem. 12) | React Router, `NavLink`, `Outlet`, `useParams` |
+| `entrega6-consumo-api-pokeapi` | 6 (Sem. 13) | `fetch`, estados de carregando, erro e vazio |
+| `entrega7-projeto-parcial` | 7 (Sem. 14) | Esqueleto do projeto final, Context API (tema) |
+| `entrega8-projeto-final-deploy` | 8 (Sem. 15/16) | Projeto final completo, pronto para deploy |
+
+## Stack e entrypoints
+
+- React 19, Vite 8, `oxlint`; entrypoint `src/main.jsx` em cada projeto.
+- Tailwind CSS **3.4** (entregas 2 a 8), com `tailwind.config.js` e `postcss.config.js`. A versão 3 foi
+  escolhida porque os enunciados pedem a diretiva `content` do `tailwind.config.js`.
+- `react-router-dom` nas entregas 5, 7 e 8.
+- Entrega 1 usa CSS simples (o Tailwind só entra na entrega 2).
+
+## Fronteiras e fluxo
+
+- Entregas 6, 7 e 8 chamam a PokéAPI (`https://pokeapi.co/api/v2`) direto do navegador; a chamada
+  fica em `src/services/`.
+- A entrega 8 evolui a 7 (mesma base, copiada): ela acrescenta detalhes, busca, paginação e favoritos.
+
+## Estado, persistência e integrações
+
+- `localStorage`: tema (`tema`) nas entregas 7 e 8; favoritos (`favoritos`) na 8.
+- Context API: `ThemeContext`/`ThemeProvider` (7 e 8), `FavoritesContext`/`FavoritesProvider` (8).
+- Não há backend, autenticação nem banco.
+
+## Deploy
+
+- A entrega 8 traz `vercel.json` (rewrite para `index.html`) e `public/_redirects` (Netlify) como
+  fallback de SPA. Na Vercel o Root Directory é a pasta da entrega 8.
+- Link do deploy: registrado na capability `core` quando existir.
+
+## Restrições e lacunas
+
+- Sem testes automatizados (ver `testing.md`).
+- `node_modules/` e `dist/` não são versionados.
