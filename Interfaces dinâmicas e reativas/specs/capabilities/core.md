@@ -1,7 +1,7 @@
 ---
 id: core
 contract_status: confirmed
-implementation_status: partial
+implementation_status: implemented
 last_verified: 2026-12-01
 last_verified_ref: working-tree
 ---
@@ -42,8 +42,9 @@ projeto, desafio e reflexão respondida no `README.md`. Todas vencem em 2026-12-
 ## Estado atual e lacunas
 
 - Entregas 1 a 8: código escrito, `build` e `lint` limpos, comportamento conferido manualmente.
-- Entrega 8: **deploy ainda não feito**. Depende da decisão `P-001` (`../open-decisions.md`).
-- O link do deploy, quando existir, entra no README da entrega 8 e aqui.
+- Entrega 8: publicada na Netlify em https://pokedex-ads-interfaces.netlify.app (2026-12-01).
+- O envio dos links no EAD é feito pelo aluno/assistente fora do repositório; este documento não
+  registra o status de envio.
 
 ## Evidências de implementação e teste
 
@@ -52,5 +53,5 @@ projeto, desafio e reflexão respondida no `README.md`. Todas vencem em 2026-12-
 
 ## Relações
 
-- Decisão aberta: `P-001`, em `../open-decisions.md`.
+- Decisões abertas: nenhuma (ver `../open-decisions.md`).
 - ADR relacionado: nenhum.
