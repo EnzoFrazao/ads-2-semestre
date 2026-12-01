@@ -41,9 +41,11 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 
 ## Deploy
 
-- A entrega 8 traz `vercel.json` (rewrite para `index.html`) e `public/_redirects` (Netlify) como
-  fallback de SPA. Na Vercel o Root Directory é a pasta da entrega 8.
-- Link do deploy: registrado na capability `core` quando existir.
+- A entrega 8 está publicada na Netlify (https://pokedex-ads-interfaces.netlify.app), por deploy
+  manual da pasta `dist` com a Netlify CLI. Não há integração contínua: um novo deploy exige
+  `npm run build` e `netlify deploy --prod --dir dist`.
+- Fallback de SPA: `public/_redirects` (Netlify, em uso) e `vercel.json` (Vercel, alternativa; o
+  Root Directory seria a pasta da entrega 8).
 
 ## Restrições e lacunas
 
