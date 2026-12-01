@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import BuscaForm from '../components/BuscaForm'
 import Button from '../components/Button'
-import { Carregando, Erro } from '../components/Estados'
+import { Erro, GradeEsqueleto, NaoEncontrado } from '../components/Estados'
 import PokemonCard from '../components/PokemonCard'
 import { listarPokemons } from '../services/api'
 
@@ -18,6 +18,7 @@ function Pokemons() {
   const [tentativa, setTentativa] = useState(0)
 
   useEffect(() => {
+    document.title = `Pokémons · página ${pagina}`
     const controller = new AbortController()
 
     listarPokemons({ limite: POR_PAGINA, deslocamento: (pagina - 1) * POR_PAGINA, signal: controller.signal })
@@ -49,14 +50,28 @@ function Pokemons() {
   return (
     <section className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-bold">Pokémons</h1>
+        <div>
+          <h1 className="text-3xl font-extrabold tracking-tight">Pokémons</h1>
+          {dados && (
+            <p className="text-sm text-slate-500 dark:text-slate-400">{dados.total.toLocaleString('pt-BR')} espécies na Pokédex</p>
+          )}
+        </div>
         <BuscaForm className="sm:w-96" />
       </div>
 
-      {carregando && <Carregando texto="Buscando Pokémons..." />}
+      {carregando && <GradeEsqueleto quantidade={POR_PAGINA} />}
       {erro && <Erro mensagem={erro} onTentarNovamente={tentarNovamente} />}
 
-      {!carregando && dados && (
+      {!carregando && dados && dados.itens.length === 0 && (
+        <NaoEncontrado
+          titulo="Página fora do intervalo"
+          mensagem={`A Pokédex tem ${totalPaginas} páginas. Volte ao começo da listagem.`}
+          destino="/pokemons"
+          rotulo="Ir para a página 1"
+        />
+      )}
+
+      {!carregando && dados && dados.itens.length > 0 && (
         <>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {dados.itens.map((p) => (

@@ -9,22 +9,22 @@ function Contador() {
     <div className="flex items-center gap-3">
       <button
         onClick={() => setContagem(contagem - 1)}
-        className="h-10 w-10 rounded-lg bg-slate-200 text-xl font-bold hover:bg-slate-300"
+        className="h-11 w-11 rounded-xl bg-slate-100 text-xl font-bold text-slate-700 ring-1 ring-inset ring-slate-200 transition hover:bg-slate-200 active:scale-90"
         aria-label="Diminuir"
       >
         −
       </button>
-      <span className="min-w-12 text-center text-2xl font-semibold tabular-nums">{contagem}</span>
+      <span className="min-w-14 text-center text-3xl font-extrabold tabular-nums text-slate-900">{contagem}</span>
       <button
         onClick={() => setContagem(contagem + 1)}
-        className="h-10 w-10 rounded-lg bg-indigo-600 text-xl font-bold text-white hover:bg-indigo-700"
+        className="h-11 w-11 rounded-xl bg-indigo-600 text-xl font-bold text-white shadow-sm shadow-indigo-600/30 transition hover:bg-indigo-700 active:scale-90"
         aria-label="Aumentar"
       >
         +
       </button>
       <button
         onClick={() => setContagem(0)}
-        className="ml-2 text-sm text-slate-500 underline hover:text-slate-800"
+        className="ml-2 text-sm text-slate-500 underline-offset-2 hover:text-slate-800 hover:underline"
       >
         zerar
       </button>

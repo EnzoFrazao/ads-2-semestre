@@ -19,7 +19,7 @@ A rota **/pokemons** já está conectada à API: lista 20 Pokémons com estados 
 
 ```
 src/
-├── components/   Button, Card, Header, Footer, Layout, ThemeToggle
+├── components/   Button, Card, Header, Footer, Layout, ThemeToggle, Pokebola, Estados
 ├── pages/        Home, Pokemons, Sobre, NaoEncontrada
 ├── services/     api.js (fetch e transformação dos dados)
 ├── contexts/     ThemeContext.js, ThemeProvider.jsx

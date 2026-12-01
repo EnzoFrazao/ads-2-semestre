@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Card from '../components/Card'
 import PokemonCard from '../components/PokemonCard'
@@ -6,15 +7,30 @@ import { useFavorites } from '../hooks/useFavorites'
 function Favoritos() {
   const { favoritos } = useFavorites()
 
+  useEffect(() => {
+    document.title = 'Favoritos · Pokédex'
+  }, [])
+
   return (
     <section className="space-y-6">
-      <h1 className="text-2xl font-bold">Favoritos</h1>
+      <div>
+        <h1 className="text-3xl font-extrabold tracking-tight">Favoritos</h1>
+        {favoritos.length > 0 && (
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            {favoritos.length} {favoritos.length === 1 ? 'Pokémon salvo' : 'Pokémons salvos'} neste navegador
+          </p>
+        )}
+      </div>
 
       {favoritos.length === 0 ? (
-        <Card className="mx-auto max-w-md text-center">
-          <p className="text-4xl">☆</p>
-          <p className="mt-2 text-slate-600 dark:text-slate-300">Você ainda não favoritou nenhum Pokémon.</p>
-          <Link to="/pokemons" className="mt-3 inline-block text-indigo-600 underline dark:text-indigo-400">
+        <Card className="mx-auto max-w-md animate-fade-up py-10 text-center">
+          <p className="text-5xl text-amber-400" aria-hidden="true">☆</p>
+          <h2 className="mt-3 text-lg font-bold">Nada por aqui ainda</h2>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Você ainda não favoritou nenhum Pokémon.</p>
+          <Link
+            to="/pokemons"
+            className="mt-5 inline-block rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/30 transition hover:bg-indigo-700 active:scale-95"
+          >
             Explorar a listagem
           </Link>
         </Card>
