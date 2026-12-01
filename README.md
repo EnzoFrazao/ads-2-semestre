@@ -48,6 +48,21 @@ disciplina é uma pasta, e cada entrega é uma subpasta `entregaN-tema/` ou `des
 | [entrega5-apis-assincronismo](Desenvolvimento%20para%20Web/entrega5-apis-assincronismo/) | APIs e `async/await` | ViaCEP e PokéAPI com estados de carregando, erro, vazio e sucesso |
 | [desafio-vite-componentes-reutilizaveis](Desenvolvimento%20para%20Web/desafio-vite-componentes-reutilizaveis/) | React | Componentes `Header` e `Card` reutilizados com props |
 
+## Interfaces Dinâmicas e Reativas
+
+Oito projetos Vite + React, um por semana, com a reflexão da atividade respondida no README de cada um.
+
+| Entrega | Tema | Destaque |
+|---|---|---|
+| [entrega1-react-componentes](Interfaces%20din%C3%A2micas%20e%20reativas/entrega1-react-componentes/) | JSX e componentes | `Header`, `Footer`, `Card` e `Lista` com props, Fragment e `key` |
+| [entrega2-design-system-tailwind](Interfaces%20din%C3%A2micas%20e%20reativas/entrega2-design-system-tailwind/) | Tailwind CSS | `Button`, `Badge`, `Input`, `Card` e `Alert` com variações por props |
+| [entrega3-carrinho-usestate](Interfaces%20din%C3%A2micas%20e%20reativas/entrega3-carrinho-usestate/) | `useState` | Carrinho com estado imutável, total e checkout com validação |
+| [entrega4-gerenciador-tarefas](Interfaces%20din%C3%A2micas%20e%20reativas/entrega4-gerenciador-tarefas/) | Lifting state up e `useEffect` | Título da aba sincronizado e cronômetro com cleanup |
+| [entrega5-react-router-spa](Interfaces%20din%C3%A2micas%20e%20reativas/entrega5-react-router-spa/) | React Router | `NavLink`, `Outlet` e rota dinâmica com `useParams` |
+| [entrega6-consumo-api-pokeapi](Interfaces%20din%C3%A2micas%20e%20reativas/entrega6-consumo-api-pokeapi/) | Consumo de API | PokéAPI com carregando, erro, sucesso e vazio |
+| [entrega7-projeto-parcial](Interfaces%20din%C3%A2micas%20e%20reativas/entrega7-projeto-parcial/) | Arquitetura | Esqueleto do projeto final com serviço de API e tema via Context |
+| [entrega8-projeto-final-deploy](Interfaces%20din%C3%A2micas%20e%20reativas/entrega8-projeto-final-deploy/) | Projeto final | Pokédex com busca, detalhes, favoritos e tema, pronta para deploy |
+
 ## Design de Experiência e Prototipação
 
 | Entrega | Tema | Destaque |
@@ -61,5 +76,5 @@ disciplina é uma pasta, e cada entrega é uma subpasta `entregaN-tema/` ou `des
 - **Python:** `python <arquivo>.py` dentro da pasta da entrega (Python 3.10 ou mais novo).
 - **Web (entregas 1 a 5):** abra o `index.html` no navegador. Nas entregas 3 a 5, deixe o Console
   aberto (F12).
-- **React (desafio Vite, techX, portfólio):** instale as dependências na pasta do projeto (`npm install`,
+- **React (entregas de Interfaces Dinâmicas, desafio Vite, techX, portfólio):** instale as dependências na pasta do projeto (`npm install`,
   ou `pnpm install` no portfólio, que usa pnpm) e rode `npm run dev`. O README de cada um traz os detalhes.

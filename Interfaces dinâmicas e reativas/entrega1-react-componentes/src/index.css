@@ -1,0 +1,88 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2430;
+  background: #f4f6fb;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.header {
+  background: #3b3fd8;
+  color: #fff;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0 0 0.25rem;
+}
+
+.header p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.conteudo {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+
+.card h2 {
+  margin: 0.5rem 0;
+  font-size: 1.15rem;
+}
+
+.card p {
+  margin: 0;
+  color: #4a5160;
+}
+
+.card__tag {
+  display: inline-block;
+  background: #e5e6ff;
+  color: #3b3fd8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+.lista {
+  margin-top: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+
+.lista h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: #5b6272;
+}

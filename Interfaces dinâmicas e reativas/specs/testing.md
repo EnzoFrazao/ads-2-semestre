@@ -1,0 +1,39 @@
+# Estratégia e mapa de testes
+
+**Última verificação:** 2026-12-01
+
+## Gates
+
+Em cada pasta `entregaN-*/`:
+
+| Comando | Evidência |
+|---|---|
+| `npm run build` | O projeto compila para produção sem erro |
+| `npm run lint` | `oxlint` sem avisos |
+
+## Responsabilidade por camada
+
+Não há testes automatizados: são entregas didáticas de interface. O comportamento foi conferido
+manualmente em Chrome (build de produção via `npm run preview`), em 2026-12-01:
+
+| Entrega | O que foi conferido |
+|---|---|
+| 1 | Header, 3 cards e lista renderizam |
+| 2 | Variações de Button, Badge e Alert aparecem com as cores do Tailwind |
+| 3 | Adicionar ao carrinho, total, validação do checkout (borda vermelha no nome vazio) |
+| 4 | Título da aba muda com as pendências; cronômetro conta e é desmontado (cleanup) |
+| 5 | `/item/3` mostra o item; link ativo na NavBar em `/itens` |
+| 6 | Pikachu carrega; busca inexistente mostra o estado vazio e "Limpar busca" reseta |
+| 7 | 20 Pokémons da API; alternância de tema salva no `localStorage` |
+| 8 | Home, listagem, detalhes, favoritos, Pokémon inexistente, rota 404 e menu mobile (1280 px e 390 px) |
+
+## Mapa por capacidade
+
+| Capability | Evidência | Situação |
+|---|---|---|
+| `core` | `npm run build` e `npm run lint` por pasta; conferência manual acima | Implementada, sem teste automatizado |
+
+## Lacunas
+
+- Nenhum teste automatizado de componente ou de integração.
+- O comportamento em produção (Vercel) só é conferido depois do deploy da entrega 8.
