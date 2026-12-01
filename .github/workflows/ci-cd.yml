@@ -6,6 +6,7 @@ on:
     paths:
       - "atividade-ci-cd/**"
       - "pizza-hut/**"
+      - "Desenvolvimento para Web/pin-cardapio-carrinho/**"
       - ".github/workflows/ci-cd.yml"
   workflow_dispatch:
 
@@ -35,6 +36,15 @@ jobs:
       - name: Junta o protótipo ao site
         working-directory: .
         run: cp -r pizza-hut/dist atividade-ci-cd/dist/pizza-hut
+      # Cantina Dev (HTML, CSS e JS puros) é publicada na subpasta /cantina-dev/ do mesmo site.
+      - name: Testes do Cantina Dev
+        working-directory: Desenvolvimento para Web/pin-cardapio-carrinho
+        run: npm test
+      - name: Junta o Cantina Dev ao site
+        working-directory: Desenvolvimento para Web/pin-cardapio-carrinho
+        run: |
+          mkdir -p ../../atividade-ci-cd/dist/cantina-dev
+          cp index.html style.css dados.js logica.js app.js ../../atividade-ci-cd/dist/cantina-dev/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: atividade-ci-cd/dist

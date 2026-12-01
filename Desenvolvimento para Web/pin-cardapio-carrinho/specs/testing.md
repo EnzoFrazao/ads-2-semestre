@@ -7,6 +7,7 @@
 | Comando | Evidência |
 |---|---|
 | `npm test` | 32 testes das funções puras de `logica.js` (`node --test`) |
+| Workflow `ci-cd.yml` | Roda `npm test` do app antes de publicar no Pages |
 
 ## Responsabilidade por camada
 

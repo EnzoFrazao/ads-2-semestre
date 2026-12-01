@@ -29,6 +29,15 @@ DOM nem `localStorage`: recebe dados e devolve dados novos, sem alterar os de en
   `lerCarrinhoSalvo`, que descarta dados inválidos; falha de armazenamento não interrompe o uso;
 - não há integração externa.
 
+## Publicação
+
+- O app vai ao ar em `https://enzofrazao.github.io/ads-2-semestre/cantina-dev/` pelo GitHub Pages;
+- o workflow compartilhado `.github/workflows/ci-cd.yml` roda `npm test` do app e copia só
+  `index.html`, `style.css`, `dados.js`, `logica.js` e `app.js` para `/cantina-dev/` do site;
+- o Pages substitui o site inteiro a cada deploy; por isso o app entra nesse workflow, e não em
+  um workflow próprio, que apagaria o painel e o protótipo Pizza Hut já publicados;
+- o deploy acontece no push em `main` que altera a pasta do app.
+
 ## Restrições e lacunas
 
 - O pedido finalizado não é enviado nem salvo: apenas mostra confirmação e esvazia o carrinho;

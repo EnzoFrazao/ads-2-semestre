@@ -4,6 +4,12 @@ Aplicação criada para a defesa do **Desafio dos Pins TechX** (Desenvolvimento 
 JavaScript). Cardápio fictício com filtro, busca, carrinho e finalização de pedido. Sem frameworks
 e sem dependências.
 
+## No ar
+
+https://enzofrazao.github.io/ads-2-semestre/cantina-dev/
+
+Publicado pelo GitHub Pages quando a pasta muda na `main` (workflow `.github/workflows/ci-cd.yml`).
+
 ## Como rodar
 
 - Abra `index.html` no navegador, ou
