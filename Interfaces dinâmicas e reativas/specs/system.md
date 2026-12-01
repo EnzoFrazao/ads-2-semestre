@@ -26,6 +26,11 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
   escolhida porque os enunciados pedem a diretiva `content` do `tailwind.config.js`.
 - `react-router-dom` nas entregas 5, 7 e 8.
 - Entrega 1 usa CSS simples (o Tailwind só entra na entrega 2).
+- Fonte Inter autohospedada (`@fontsource-variable/inter`, importada em `src/main.jsx`) nas oito entregas;
+  o Tailwind das entregas 2 a 8 acrescenta as animações `fade-up` e `float` e o `index.css` respeita
+  `prefers-reduced-motion`.
+- Cores dos tipos de Pokémon: `src/lib/tipos.js` (entregas 6 e 8), com nomes de classe literais para o
+  Tailwind enxergá-los; o arquivo é gerado por script e tem variantes para o tema escuro.
 
 ## Fronteiras e fluxo
 

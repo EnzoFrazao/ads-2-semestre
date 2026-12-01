@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import Card from '../components/Card'
 
 const estrutura = [
@@ -9,18 +10,22 @@ const estrutura = [
 ]
 
 function Sobre() {
+  useEffect(() => {
+    document.title = 'Sobre · Pokédex'
+  }, [])
+
   return (
-    <section className="space-y-6">
-      <h1 className="text-2xl font-bold">Sobre o projeto</h1>
+    <section className="mx-auto max-w-2xl space-y-6">
+      <h1 className="text-3xl font-extrabold tracking-tight">Sobre o projeto</h1>
       <p className="text-slate-600 dark:text-slate-300">
         Entrega parcial do projeto final. O foco é uma base organizada para o projeto crescer.
       </p>
       <Card>
-        <h2 className="mb-3 font-semibold">Estrutura de pastas</h2>
-        <dl className="space-y-2 text-sm">
+        <h2 className="mb-4 font-bold">Estrutura de pastas</h2>
+        <dl className="space-y-3 text-sm">
           {estrutura.map(([pasta, descricao]) => (
             <div key={pasta} className="flex flex-col sm:flex-row sm:gap-3">
-              <dt className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">src/{pasta}</dt>
+              <dt className="w-32 shrink-0 font-mono font-bold text-indigo-600 dark:text-indigo-400">src/{pasta}</dt>
               <dd className="text-slate-600 dark:text-slate-300">{descricao}</dd>
             </div>
           ))}

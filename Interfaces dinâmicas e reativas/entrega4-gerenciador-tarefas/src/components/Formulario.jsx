@@ -19,9 +19,12 @@ function Formulario({ onAdicionar }) {
         onChange={(e) => setTexto(e.target.value)}
         placeholder="Nova tarefa..."
         aria-label="Nova tarefa"
-        className="flex-1 rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+        className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-100"
       />
-      <button type="submit" className="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700">
+      <button
+        type="submit"
+        className="rounded-xl bg-indigo-600 px-5 py-2.5 font-semibold text-white shadow-sm shadow-indigo-600/30 transition hover:bg-indigo-700 active:scale-95"
+      >
         Adicionar
       </button>
     </form>

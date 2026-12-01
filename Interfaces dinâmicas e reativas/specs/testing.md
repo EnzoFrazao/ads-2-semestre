@@ -24,8 +24,8 @@ manualmente em Chrome (build de produção via `npm run preview`), em 2026-12-01
 | 4 | Título da aba muda com as pendências; cronômetro conta e é desmontado (cleanup) |
 | 5 | `/item/3` mostra o item; link ativo na NavBar em `/itens` |
 | 6 | Pikachu carrega; busca inexistente mostra o estado vazio e "Limpar busca" reseta |
-| 7 | 20 Pokémons da API; alternância de tema salva no `localStorage` |
-| 8 | Home, listagem, detalhes, favoritos, Pokémon inexistente, rota 404 e menu mobile (1280 px e 390 px) |
+| 7 | 20 Pokémons da API (com esqueleto de carregamento); alternância de tema salva no `localStorage` |
+| 8 | Home, listagem, detalhes, favoritos (badge no header e `localStorage`), busca, Pokémon inexistente, página fora do intervalo, rota 404 e menu mobile (1280 px e 390 px), nos temas claro e escuro |
 
 ## Mapa por capacidade
 

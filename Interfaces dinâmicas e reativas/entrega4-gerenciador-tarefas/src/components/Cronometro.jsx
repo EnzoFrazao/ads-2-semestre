@@ -22,7 +22,11 @@ function Cronometro() {
   }, [])
 
   return (
-    <p className="text-sm text-slate-500">
+    <p className="flex items-center gap-2 text-sm text-slate-500">
+      <span className="relative flex h-2 w-2" aria-hidden="true">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+      </span>
       Página aberta há <span className="font-mono font-semibold text-slate-700">{formatar(segundos)}</span>
     </p>
   )

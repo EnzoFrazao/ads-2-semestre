@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import Button from '../components/Button'
-import Card from '../components/Card'
+import { Erro, GradeEsqueleto } from '../components/Estados'
 import { listarPokemons } from '../services/api'
 
 function Pokemons() {
@@ -8,6 +7,10 @@ function Pokemons() {
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
   const [tentativa, setTentativa] = useState(0)
+
+  useEffect(() => {
+    document.title = 'Pokémons · Pokédex'
+  }, [])
 
   // Rota de API conectada: a página só pede os dados ao serviço e guarda o resultado no estado.
   useEffect(() => {
@@ -32,25 +35,30 @@ function Pokemons() {
   }
 
   return (
-    <section>
-      <h1 className="mb-6 text-2xl font-bold">Pokémons</h1>
+    <section className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-extrabold tracking-tight">Pokémons</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Os 20 primeiros da Pokédex, direto da PokéAPI</p>
+      </div>
 
-      {carregando && <p role="status" className="text-slate-500">Carregando...</p>}
-
-      {erro && (
-        <Card className="text-center">
-          <p role="alert" className="text-red-600">{erro}</p>
-          <Button className="mt-3" onClick={tentarNovamente}>Tentar novamente</Button>
-        </Card>
-      )}
+      {carregando && <GradeEsqueleto quantidade={20} />}
+      {erro && <Erro mensagem={erro} onTentarNovamente={tentarNovamente} />}
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {pokemons.map((p) => (
-          <Card key={p.id} className="text-center">
-            <img src={p.imagem} alt={p.nome} loading="lazy" className="mx-auto h-28 w-28 object-contain" />
-            <p className="text-xs text-slate-400">#{String(p.id).padStart(3, '0')}</p>
-            <h2 className="font-semibold capitalize">{p.nome}</h2>
-          </Card>
+          <div
+            key={p.id}
+            className="group animate-fade-up rounded-2xl bg-white p-5 text-center shadow-sm ring-1 ring-slate-200 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 dark:bg-slate-800/80 dark:ring-slate-700"
+          >
+            <img
+              src={p.imagem}
+              alt={p.nome}
+              loading="lazy"
+              className="mx-auto h-28 w-28 object-contain drop-shadow-md transition duration-300 group-hover:scale-110"
+            />
+            <p className="mt-2 text-xs font-bold text-slate-400">#{String(p.id).padStart(3, '0')}</p>
+            <h2 className="font-bold capitalize">{p.nome}</h2>
+          </div>
         ))}
       </div>
     </section>

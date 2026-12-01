@@ -23,22 +23,24 @@ Tema escuro: ![Home no tema escuro](docs/desktop-home-escuro.png)
 
 - **Busca** por nome ou número (`pikachu`, `25`), com tela amigável quando o Pokémon não existe.
 - **Listagem paginada** de toda a Pokédex. A página atual fica na URL (`/pokemons?pagina=3`).
-- **Detalhes** em rota dinâmica (`/pokemon/:nome`): tipos, altura, peso, habilidades e status base.
+- **Detalhes** em rota dinâmica (`/pokemon/:nome`): tipos em português, altura, peso, habilidades e status base, com o fundo e as barras na cor do tipo do Pokémon.
 - **Favoritos** salvos no `localStorage`, compartilhados entre listagem, detalhes e a página `/favoritos`.
 - **Tema claro/escuro** com Context API; usa a preferência do sistema na primeira visita.
 - **Estados de interface** em todas as chamadas: carregando, erro (com "Tentar novamente") e vazio.
 - **Responsivo**: grade adaptável e menu hambúrguer no celular.
+- **Acabamento visual**: fonte Inter, esqueletos de carregamento na listagem, animações suaves (respeitam `prefers-reduced-motion`), destaques na Home e título da aba por página.
 
 ## Tecnologias
 
-React 19 · Vite · React Router · Tailwind CSS 3 · Context API · `fetch` + `AbortController`
+React 19 · Vite · React Router · Tailwind CSS 3 · Context API · `fetch` + `AbortController` · fonte Inter (`@fontsource-variable/inter`)
 
 ## Estrutura
 
 ```
 src/
 ├── components/   Button, Card, Header, Footer, Layout, ThemeToggle,
-│                 PokemonCard, BuscaForm, Estados
+│                 Pokebola, PokemonCard, BuscaForm, Estados
+├── lib/          tipos.js (cores e nomes em português dos tipos e dos status)
 ├── pages/        Home, Pokemons, Detalhes, Favoritos, Sobre, NaoEncontrada
 ├── services/     api.js (única camada que conhece a PokéAPI)
 ├── contexts/     ThemeContext/ThemeProvider, FavoritesContext/FavoritesProvider
