@@ -1,6 +1,6 @@
 # Memória técnica do projeto
 
-Este diretório contém o contrato necessário para compreender e modificar o Cantina Dev.
+Este diretório contém o contrato necessário para compreender e modificar o OxyCantina.
 
 ## Ordem de leitura
 

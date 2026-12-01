@@ -1,7 +1,7 @@
-// Parte do navegador: lê eventos, chama as funções de logica.js e atualiza a página (DOM).
+// OxyCantina, parte do navegador: lê eventos, chama as funções de logica.js e atualiza a página (DOM).
 // Depende de dados.js (PRODUTOS) e logica.js, carregados antes no index.html.
 
-const CHAVE_CARRINHO = "cantina-dev:carrinho";
+const CHAVE_CARRINHO = "oxycantina:carrinho";
 
 // ===== Estado =====
 
@@ -21,6 +21,8 @@ const totalPedido = document.querySelector("#total");
 const formPedido = document.querySelector("#form-pedido");
 const campoNome = document.querySelector("#nome");
 const campoTipo = document.querySelector("#tipo");
+const blocoLocal = document.querySelector("#campo-local");
+const campoLocal = document.querySelector("#local");
 const mensagem = document.querySelector("#mensagem");
 
 // ===== localStorage: guarda o carrinho para sobreviver ao recarregar =====
@@ -56,12 +58,30 @@ function criarTexto(tag, classe, texto) {
   return elemento;
 }
 
+function criarEmoji(produto) {
+  const emoji = criarTexto("span", "cartao-emoji", produto.emoji);
+  emoji.setAttribute("aria-hidden", "true");
+  return emoji;
+}
+
+function criarFoto(produto) {
+  const foto = document.createElement("img");
+  foto.className = "cartao-foto";
+  foto.src = produto.foto;
+  foto.alt = ""; // decorativa: o nome do item vem logo abaixo
+  foto.width = 360;
+  foto.height = 270;
+  foto.loading = "lazy";
+  // Se a foto não carregar, mostra o emoji do item no lugar.
+  foto.addEventListener("error", () => foto.replaceWith(criarEmoji(produto)));
+  return foto;
+}
+
 function criarCartao(produto) {
   const cartao = document.createElement("article");
   cartao.className = "cartao";
 
-  const emoji = criarTexto("span", "cartao-emoji", produto.emoji);
-  emoji.setAttribute("aria-hidden", "true");
+  const foto = criarFoto(produto);
 
   const titulo = document.createElement("h3");
   titulo.textContent = produto.nome;
@@ -72,7 +92,7 @@ function criarCartao(produto) {
   botao.setAttribute("aria-label", `Adicionar ${produto.nome} ao pedido`);
 
   cartao.append(
-    emoji,
+    foto,
     titulo,
     criarTexto("p", "cartao-descricao", produto.descricao),
     criarTexto("p", "cartao-preco", formatarPreco(produto.preco)),
@@ -133,6 +153,26 @@ function renderizarCarrinho() {
   salvarCarrinho();
 }
 
+function preencherLocais() {
+  const opcoes = LOCAIS_ENTREGA.map((nome) => {
+    const opcao = document.createElement("option");
+    opcao.value = nome;
+    opcao.textContent = nome;
+    return opcao;
+  });
+  campoLocal.append(...opcoes);
+}
+
+function atualizarCampoLocal() {
+  // O local só aparece (e só é obrigatório) quando a forma é entrega.
+  const entrega = campoTipo.value === "entrega";
+  blocoLocal.hidden = !entrega;
+  campoLocal.required = entrega;
+  if (!entrega) {
+    campoLocal.value = "";
+  }
+}
+
 function mostrarMensagem(texto, tipo) {
   mensagem.textContent = texto;
   mensagem.className = tipo ? `mensagem ${tipo}` : "mensagem";
@@ -187,25 +227,43 @@ itensCarrinho.addEventListener("click", (evento) => {
   mostrarMensagem("", "");
 });
 
+campoTipo.addEventListener("change", atualizarCampoLocal);
+
 formPedido.addEventListener("submit", (evento) => {
   evento.preventDefault();
-  const validacao = validarPedido({ nome: campoNome.value, carrinho });
+  const pedido = {
+    nome: campoNome.value,
+    carrinho,
+    tipo: campoTipo.value,
+    local: campoLocal.value,
+    locais: LOCAIS_ENTREGA,
+  };
+  const validacao = validarPedido(pedido);
   if (!validacao.ok) {
     mostrarMensagem(validacao.erro, "erro");
+    if (pedido.tipo === "entrega" && !LOCAIS_ENTREGA.includes(pedido.local)) {
+      campoLocal.focus();
+    }
     return;
   }
-  const nome = campoNome.value.trim();
-  const quantidade = contarItens(carrinho);
-  const total = formatarPreco(calcularTotal(carrinho, PRODUTOS));
-  const forma = campoTipo.value === "entrega" ? "entrega" : "retirada no balcão";
+  const confirmacao = montarConfirmacao({
+    nome: pedido.nome.trim(),
+    quantidade: contarItens(carrinho),
+    total: formatarPreco(calcularTotal(carrinho, PRODUTOS)),
+    tipo: pedido.tipo,
+    local: pedido.local,
+  });
 
   carrinho = [];
   renderizarCarrinho();
   formPedido.reset();
-  mostrarMensagem(`Pedido de ${nome} confirmado: ${quantidade} item(ns), ${total}, ${forma}.`, "ok");
+  atualizarCampoLocal();
+  mostrarMensagem(confirmacao, "ok");
 });
 
 // ===== Início =====
 
+preencherLocais();
+atualizarCampoLocal();
 renderizarProdutos();
 renderizarCarrinho();

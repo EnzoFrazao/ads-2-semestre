@@ -2,7 +2,7 @@
   "name": "pin-cardapio-carrinho",
   "version": "1.0.0",
   "private": true,
-  "description": "Cardápio com carrinho em HTML, CSS e JavaScript puros (Desafio dos Pins TechX).",
+  "description": "OxyCantina: cardápio com carrinho em HTML, CSS e JavaScript puros (Desafio dos Pins TechX).",
   "scripts": {
     "test": "node --test"
   }

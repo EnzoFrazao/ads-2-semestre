@@ -1,15 +1,24 @@
-// Dados do cardápio: um array de objetos (nomes e preços fictícios).
+// Dados da OxyCantina: arrays de objetos (nomes e preços fictícios).
+// Cada item tem uma foto na pasta fotos/ e um emoji, usado se a foto não carregar.
 const PRODUTOS = [
-  { id: "pizza-margherita", nome: "Pizza Margherita", categoria: "pizzas", preco: 39.9, emoji: "🍕", descricao: "Molho de tomate, muçarela e manjericão." },
-  { id: "pizza-calabresa", nome: "Pizza Calabresa", categoria: "pizzas", preco: 42, emoji: "🍕", descricao: "Calabresa fatiada, cebola e muçarela." },
-  { id: "pizza-quatro-queijos", nome: "Pizza Quatro Queijos", categoria: "pizzas", preco: 46.9, emoji: "🧀", descricao: "Muçarela, provolone, parmesão e gorgonzola." },
-  { id: "x-burger", nome: "X-Burger", categoria: "lanches", preco: 24.5, emoji: "🍔", descricao: "Hambúrguer, queijo e molho da casa." },
-  { id: "x-salada", nome: "X-Salada", categoria: "lanches", preco: 27, emoji: "🍔", descricao: "Hambúrguer, queijo, alface e tomate." },
-  { id: "misto-quente", nome: "Misto Quente", categoria: "lanches", preco: 14, emoji: "🥪", descricao: "Presunto e queijo no pão na chapa." },
-  { id: "suco-maracuja", nome: "Suco de Maracujá", categoria: "bebidas", preco: 9.9, emoji: "🧃", descricao: "Feito na hora, 400 ml." },
-  { id: "refrigerante", nome: "Refrigerante Lata", categoria: "bebidas", preco: 6.5, emoji: "🥤", descricao: "Lata de 350 ml, gelada." },
-  { id: "agua-mineral", nome: "Água Mineral", categoria: "bebidas", preco: 4, emoji: "💧", descricao: "Sem gás, 500 ml." },
-  { id: "pudim", nome: "Pudim", categoria: "sobremesas", preco: 12, emoji: "🍮", descricao: "Pudim de leite com calda de caramelo." },
-  { id: "brownie", nome: "Brownie", categoria: "sobremesas", preco: 13.5, emoji: "🍫", descricao: "Chocolate meio amargo, servido quente." },
-  { id: "sorvete", nome: "Sorvete", categoria: "sobremesas", preco: 10, emoji: "🍨", descricao: "Duas bolas, sabores do dia." },
+  { id: "cafe-expresso", nome: "Café Expresso", categoria: "cafes", preco: 6, emoji: "☕", foto: "fotos/cafe-expresso.jpg", descricao: "Curto e encorpado, direto da máquina." },
+  { id: "cappuccino", nome: "Cappuccino", categoria: "cafes", preco: 9.5, emoji: "☕", foto: "fotos/cappuccino.jpg", descricao: "Espresso, leite vaporizado e espuma." },
+  { id: "cafe-com-leite", nome: "Café com Leite", categoria: "cafes", preco: 8, emoji: "🥛", foto: "fotos/cafe-com-leite.jpg", descricao: "Café coado com leite quente." },
+  { id: "pao-de-queijo", nome: "Pão de Queijo", categoria: "salgados", preco: 7, emoji: "🧀", foto: "fotos/pao-de-queijo.jpg", descricao: "Porção com 4 unidades, quentinha." },
+  { id: "croquete", nome: "Croquete", categoria: "salgados", preco: 8.5, emoji: "🥟", foto: "fotos/croquete.jpg", descricao: "Crocante por fora, recheio cremoso." },
+  { id: "misto-quente", nome: "Misto Quente", categoria: "salgados", preco: 12, emoji: "🥪", foto: "fotos/misto-quente.jpg", descricao: "Presunto e queijo no pão na chapa." },
+  { id: "brownie", nome: "Brownie", categoria: "doces", preco: 10, emoji: "🍫", foto: "fotos/brownie.jpg", descricao: "Chocolate meio amargo, bem molhadinho." },
+  { id: "bolo-de-cenoura", nome: "Bolo de Cenoura", categoria: "doces", preco: 9, emoji: "🥕", foto: "fotos/bolo-de-cenoura.jpg", descricao: "Fatia com cobertura cremosa." },
+  { id: "cookie", nome: "Cookie", categoria: "doces", preco: 7.5, emoji: "🍪", foto: "fotos/cookie.jpg", descricao: "Gotas de chocolate e casquinha crocante." },
+  { id: "suco-de-laranja", nome: "Suco de Laranja", categoria: "bebidas", preco: 9, emoji: "🍊", foto: "fotos/suco-de-laranja.jpg", descricao: "Natural, copo de 400 ml." },
+  { id: "cha-gelado", nome: "Chá Gelado", categoria: "bebidas", preco: 8, emoji: "🧊", foto: "fotos/cha-gelado.jpg", descricao: "Chá preto com limão e gelo." },
+  { id: "agua-mineral", nome: "Água Mineral", categoria: "bebidas", preco: 4, emoji: "💧", foto: "fotos/agua-mineral.jpg", descricao: "Sem gás, 500 ml." },
 ];
+
+// A OxyCantina só entrega dentro do Oxygeni Hub: estes são os locais de entrega.
+const LOCAIS_ENTREGA = ["Sala Incode", "Sala Alpha", "Casulo", "Apple Lab", "Reset"];
+
+// No Node (testes) exporta os dados; no navegador eles já ficam disponíveis como globais.
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { PRODUTOS, LOCAIS_ENTREGA };
+}

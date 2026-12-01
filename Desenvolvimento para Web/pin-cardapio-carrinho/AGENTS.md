@@ -1,4 +1,4 @@
-# Cantina Dev · cardápio com carrinho
+# OxyCantina · cafeteria do Oxygeni Hub
 
 Projeto do Desafio dos Pins TechX (Desenvolvimento Web). HTML, CSS e JavaScript puros, sem
 dependências. Abrir `index.html` no navegador, ou servir a pasta (`python -m http.server`).

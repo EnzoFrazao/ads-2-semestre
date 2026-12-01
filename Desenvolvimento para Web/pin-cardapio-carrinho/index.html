@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cantina Dev · Cardápio com carrinho</title>
+  <title>OxyCantina · Cafeteria do Oxygeni Hub</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topo">
-    <h1>Cantina Dev</h1>
-    <p>Escolha seus itens e monte o pedido.</p>
+    <h1>OxyCantina</h1>
+    <p>Café e lanches entregues no Oxygeni Hub.</p>
   </header>
 
   <main class="layout">
@@ -19,15 +19,15 @@
       <div class="filtros">
         <nav id="categorias" class="categorias" aria-label="Categorias do cardápio">
           <button type="button" class="filtro ativo" data-categoria="todos" aria-pressed="true">Todos</button>
-          <button type="button" class="filtro" data-categoria="pizzas" aria-pressed="false">Pizzas</button>
-          <button type="button" class="filtro" data-categoria="lanches" aria-pressed="false">Lanches</button>
+          <button type="button" class="filtro" data-categoria="cafes" aria-pressed="false">Cafés</button>
+          <button type="button" class="filtro" data-categoria="salgados" aria-pressed="false">Salgados</button>
+          <button type="button" class="filtro" data-categoria="doces" aria-pressed="false">Doces</button>
           <button type="button" class="filtro" data-categoria="bebidas" aria-pressed="false">Bebidas</button>
-          <button type="button" class="filtro" data-categoria="sobremesas" aria-pressed="false">Sobremesas</button>
         </nav>
 
         <div class="busca">
           <label for="busca">Buscar item</label>
-          <input id="busca" type="search" placeholder="Ex.: maracujá" autocomplete="off">
+          <input id="busca" type="search" placeholder="Ex.: cappuccino" autocomplete="off">
         </div>
       </div>
 
@@ -56,7 +56,14 @@
             <label for="tipo">Como receber</label>
             <select id="tipo" name="tipo">
               <option value="retirada">Retirada no balcão</option>
-              <option value="entrega">Entrega</option>
+              <option value="entrega">Entrega no Oxygeni Hub</option>
+            </select>
+          </div>
+
+          <div class="campo" id="campo-local" hidden>
+            <label for="local">Entregar em</label>
+            <select id="local" name="local">
+              <option value="">Escolha o local</option>
             </select>
           </div>
 
@@ -74,7 +81,7 @@
   </main>
 
   <footer class="rodape">
-    <p>Projeto acadêmico · Desafio dos Pins TechX · Desenvolvimento Web (HTML, CSS e JavaScript). Itens e preços fictícios.</p>
+    <p>Projeto acadêmico · Desafio dos Pins TechX · Desenvolvimento Web (HTML, CSS e JavaScript). Itens e preços fictícios. Fotos: Unsplash.</p>
   </footer>
 
   <script src="dados.js"></script>
