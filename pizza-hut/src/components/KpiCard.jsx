@@ -52,8 +52,9 @@ function Sparkline({ dados, cor }) {
   )
 }
 
+// complemento: o mesmo indicador em outra unidade (ex.: o CMV em reais).
 // delta: variação % em relação ao período anterior. inverso: quando cair é bom (CMV, tempo, desperdício).
-export default function KpiCard({ icone: Icone, rotulo, valor, formato, delta, inverso = false, nota, status, spark, i = 0, cor = 'var(--primary)' }) {
+export default function KpiCard({ icone: Icone, rotulo, valor, formato, delta, inverso = false, complemento, nota, status, spark, i = 0, cor = 'var(--primary)' }) {
   const bom = delta == null ? null : inverso ? delta <= 0 : delta >= 0
   const Seta = delta == null ? null : Math.abs(delta) < 0.05 ? Minus : delta > 0 ? ArrowUpRight : ArrowDownRight
   return (
@@ -75,6 +76,7 @@ export default function KpiCard({ icone: Icone, rotulo, valor, formato, delta, i
       <div className="kpi-value">
         <CountUp value={valor} format={formato} />
       </div>
+      {complemento && <div className="kpi-complemento">{complemento}</div>}
       <div className="kpi-foot">
         {delta != null && (
           <span className={`delta ${bom ? 'delta-bom' : 'delta-ruim'}`}>

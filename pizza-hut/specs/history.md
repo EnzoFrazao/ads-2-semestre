@@ -24,3 +24,7 @@
 - Decisões P-001 a P-005 fechadas (meta de 15 min, carga diária, fontes por planilha e API, regra de estoque por item).
 - Novos: resumo do dia, aviso de dados desatualizados, alerta de atraso na planta, comparativo semana a semana, placar entre lojas, mapa de pico de pedidos e divergência crescente de estoque.
 - Volume de pedidos fictício reduzido (cerca de 1.800 por semana, antes quase 5 mil) para ficar realista.
+
+## 2026-12-03 — CMV em reais
+
+- O CMV passou a aparecer em percentual e em reais no painel, nos sinais, no resumo do dia, no Chef Hut e no CSV.

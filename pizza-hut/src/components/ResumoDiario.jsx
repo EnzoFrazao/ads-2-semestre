@@ -18,7 +18,7 @@ function linhasLoja(l) {
       ['Faturamento bruto', brl(r.bruto), sinal(variacao(r.bruto, antes.bruto))],
       ['Pedido até despacho', `${dec1(r.tempo)} min`, sinal(variacao(r.tempo, antes.tempo))],
       [`Despachado em até ${META_ENTREGA} min`, pct(r.dentro, 0), sinal(variacao(r.dentro, antes.dentro))],
-      ['CMV', pct(r.cmv), sinal(variacao(r.cmv, antes.cmv))],
+      ['CMV', `${pct(r.cmv)} · ${brl(r.cmvValor)}`, sinal(variacao(r.cmv, antes.cmv))],
       ['Desperdício', brl(r.desperdicio), sinal(variacao(r.desperdicio, antes.desperdicio))],
     ],
   }

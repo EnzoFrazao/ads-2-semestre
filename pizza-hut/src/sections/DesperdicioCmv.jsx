@@ -19,13 +19,14 @@ function nivelCmv(v) {
   return 'ok'
 }
 
-function FaixaCmv({ rotulo, valor, i }) {
+function FaixaCmv({ rotulo, valor, reais, i }) {
   const nivel = nivelCmv(valor)
   const texto = { ok: 'Dentro da faixa', warn: valor < CMV_MIN ? 'Abaixo da faixa' : 'Perto do teto', bad: 'Acima do teto' }[nivel]
   return (
     <div className="faixa">
       <div className="faixa-topo">
         <span>{rotulo}</span>
+        <em>{brl(reais)}</em>
         <strong>{pct(valor)}</strong>
         <Status nivel={nivel}>{texto}</Status>
       </div>
@@ -65,7 +66,7 @@ export default function DesperdicioCmv() {
     <div className="secao">
       <div className="kpis">
         <KpiCard i={0} icone={Trash2} rotulo="Desperdício total" valor={atual.desperdicio} formato={brlCompacto} delta={variacao(atual.desperdicio, anterior.desperdicio)} inverso nota={`${pct(atual.despPct, 2)} do faturamento`} />
-        <KpiCard i={1} icone={Percent} rotulo="CMV" valor={atual.cmv} formato={(v) => pct(v)} delta={variacao(atual.cmv, anterior.cmv)} inverso status={{ nivel: nivelCmv(atual.cmv), texto: { ok: 'Na faixa', warn: 'Atenção', bad: 'Acima do teto' }[nivelCmv(atual.cmv)] }} nota="faixa de 28% a 32%" />
+        <KpiCard i={1} icone={Percent} rotulo="CMV" valor={atual.cmv} formato={(v) => pct(v)} delta={variacao(atual.cmv, anterior.cmv)} inverso status={{ nivel: nivelCmv(atual.cmv), texto: { ok: 'Na faixa', warn: 'Atenção', bad: 'Acima do teto' }[nivelCmv(atual.cmv)] }} complemento={`${brlCompacto(atual.cmvValor)} em mercadoria`} nota="faixa de 28% a 32%" />
         <KpiCard i={2} icone={Package} rotulo="Perda de massa" valor={massa} formato={brlCompacto} nota="38% do desperdício" />
         <KpiCard i={3} icone={TriangleAlert} rotulo="Maior causa" valor={maiorCausa.share * 100} formato={(v) => `${Math.round(v)}%`} nota={maiorCausa.nome} />
       </div>
@@ -74,7 +75,7 @@ export default function DesperdicioCmv() {
         <Card i={1} title="CMV por loja" sub="Faixa aceita pelo gestor: 28% a 32%. Acima disso é desperdício ou perda.">
           <div className="faixas">
             {porLoja.map((p, i) => (
-              <FaixaCmv key={p.l} i={i} rotulo={NOME_LOJA[p.l]} valor={p.s.cmv} />
+              <FaixaCmv key={p.l} i={i} rotulo={NOME_LOJA[p.l]} valor={p.s.cmv} reais={p.s.cmvValor} />
             ))}
           </div>
           <Chart

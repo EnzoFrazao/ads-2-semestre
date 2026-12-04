@@ -19,6 +19,7 @@ const CAMPOS = [
   ['dentro', 'Despachado em até 15 min (%)'],
   ['desperdicio', 'Desperdício (R$)'],
   ['cmv', 'CMV (%)'],
+  ['cmvValor', 'CMV (R$)'],
   ['nota', 'Nota iFood'],
   ['cancel', 'Cancelamento iFood (%)'],
   ['acordo', 'Taxa de acordo iFood (%)'],

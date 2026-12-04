@@ -3,7 +3,7 @@ import { selecionar, somar, variacao } from './metrics'
 import { conferencia } from './estoque'
 import { maiorGargalo, mediaEtapas, nivelDespacho, ocorrencias } from './kds'
 import { LOJAS } from './daily'
-import { dec1, dec2, pct } from './format'
+import { brlCompacto, dec1, dec2, pct } from './format'
 
 // Limites do selo SUPER do iFood. `aviso` é a folga relativa abaixo da qual o indicador já fica amarelo.
 export const SELO = {
@@ -85,11 +85,11 @@ export function sinais(loja = 'all') {
     const s = somar(selecionar(l, '30d'))
     const nome = LOJAS[l].nome
     if (s.cmv > CMV_MAX)
-      lista.push({ id: `cmv-${l}`, nivel: 'bad', titulo: `${nome}: CMV em ${pct(s.cmv)}`, detalhe: `Acima do teto de ${CMV_MAX}%. Pode ser desperdício ou perda.`, tab: 'desperdicio' })
+      lista.push({ id: `cmv-${l}`, nivel: 'bad', titulo: `${nome}: CMV em ${pct(s.cmv)} (${brlCompacto(s.cmvValor)})`, detalhe: `Acima do teto de ${CMV_MAX}%. Pode ser desperdício ou perda.`, tab: 'desperdicio' })
     else if (s.cmv >= CMV_MAX - 1.2)
-      lista.push({ id: `cmv-${l}`, nivel: 'warn', titulo: `${nome}: CMV em ${pct(s.cmv)}`, detalhe: `Perto do teto de ${CMV_MAX}% nas últimas 4 semanas.`, tab: 'desperdicio' })
+      lista.push({ id: `cmv-${l}`, nivel: 'warn', titulo: `${nome}: CMV em ${pct(s.cmv)} (${brlCompacto(s.cmvValor)})`, detalhe: `Perto do teto de ${CMV_MAX}% nas últimas 4 semanas.`, tab: 'desperdicio' })
     else if (s.cmv < CMV_MIN)
-      lista.push({ id: `cmv-${l}`, nivel: 'warn', titulo: `${nome}: CMV em ${pct(s.cmv)}`, detalhe: `Abaixo da faixa de ${CMV_MIN}%. Vale conferir os lançamentos.`, tab: 'desperdicio' })
+      lista.push({ id: `cmv-${l}`, nivel: 'warn', titulo: `${nome}: CMV em ${pct(s.cmv)} (${brlCompacto(s.cmvValor)})`, detalhe: `Abaixo da faixa de ${CMV_MIN}%. Vale conferir os lançamentos.`, tab: 'desperdicio' })
 
     const atual = somar(selecionar(l, '7d'))
     const antes = somar(selecionar(l, '7d', 1))

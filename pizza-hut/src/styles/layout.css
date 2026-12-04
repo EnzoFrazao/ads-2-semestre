@@ -417,6 +417,11 @@
   margin: 8px 0 8px;
   font-variant-numeric: tabular-nums;
 }
+.kpi-complemento {
+  margin: -4px 0 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
 .kpi-foot {
   display: flex;
   flex-wrap: wrap;
@@ -602,6 +607,15 @@
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
+.duelo-valor {
+  display: grid;
+  justify-items: end;
+}
+.duelo-barra small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
 .duelo-vence::after {
   content: ' ✓';
   color: var(--ok-text);
@@ -674,6 +688,11 @@
 .faixa-topo span:first-child {
   flex: 1;
   font-weight: 600;
+}
+.faixa-topo em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--muted);
 }
 .faixa-topo strong {
   font-family: var(--font-display);

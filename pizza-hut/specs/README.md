@@ -9,7 +9,6 @@ Contrato necessário para entender e modificar o protótipo do painel de BI das 
 3. Consulte `system.md` para confirmar o implementado.
 4. Consulte `testing.md` antes de alterar cobertura.
 5. Leia `open-decisions.md` antes de assumir qualquer regra de negócio ainda aberta.
-6. Consulte o handoff local `docs/state.md` na raiz do repositório, quando existir (não versionado).
 
 ## Autoridade
 

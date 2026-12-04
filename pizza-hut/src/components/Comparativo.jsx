@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { NOME_LOJA } from './Chart'
 
 // "Duelo" entre as lojas: barras horizontais lado a lado, uma linha por indicador.
-// linhas: [{ rotulo, h, r, fmt, melhor: 'maior' | 'menor' | null }]
+// linhas: [{ rotulo, h, r, fmt, melhor: 'maior' | 'menor' | null, detalhe?: { h, r } }]
 export default function Comparativo({ linhas }) {
   const placar = { h: 0, r: 0 }
   for (const l of linhas) {
@@ -34,10 +34,13 @@ export default function Comparativo({ linhas }) {
                     transition={{ delay: 0.25 + idx * 0.08, duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
                   />
                 </div>
-                <strong className={vence === k ? 'duelo-vence' : ''}>
-                  {l.fmt(l[k])}
-                  {vence === k && <span className="sr-only"> (melhor)</span>}
-                </strong>
+                <span className="duelo-valor">
+                  <strong className={vence === k ? 'duelo-vence' : ''}>
+                    {l.fmt(l[k])}
+                    {vence === k && <span className="sr-only"> (melhor)</span>}
+                  </strong>
+                  {l.detalhe && <small>{l.detalhe[k]}</small>}
+                </span>
               </div>
             ))}
           </div>

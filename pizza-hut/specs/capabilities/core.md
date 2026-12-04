@@ -2,7 +2,7 @@
 id: core
 contract_status: draft
 implementation_status: partial
-last_verified: 2026-11-25
+last_verified: 2026-12-03
 last_verified_ref: working-tree
 ---
 
@@ -38,6 +38,7 @@ hoje é um **protótipo com dados fictícios**; não há integração com os sis
 - O resumo do dia (botão no topo) traz o último dia fechado, a variação contra o mesmo dia da semana anterior e os 3 sinais mais graves.
 - O selo SUPER do iFood é avaliado por nota (mínimo 4,7), cancelamento (abaixo de 1%) e taxa de acordo (abaixo de 2,5%).
 - O CMV aceito é de 28% a 32%; fora disso gera sinal.
+- O CMV aparece sempre em percentual e em reais (custo da mercadoria no mesmo recorte): indicadores, faixa por loja, placar entre lojas, sinais, resumo do dia, Chef Hut e CSV. A faixa e o placar julgam só o percentual.
 
 ## Invariantes e regras de negócio
 

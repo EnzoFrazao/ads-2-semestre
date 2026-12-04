@@ -80,7 +80,7 @@ function respostaSelo(per) {
 
 function respostaCmv(per, label) {
   const lojas = ['h', 'r'].map((l) => ({ l, s: somar(selecionar(l, per)), a: somar(selecionar(l, per, 1)) }))
-  const linhas = lojas.map(({ l, s, a }) => `${R[l]} em ${pct(s.cmv)} (${sinal(variacao(s.cmv, a.cmv))} sobre o período anterior)`)
+  const linhas = lojas.map(({ l, s, a }) => `${R[l]} em ${pct(s.cmv)}, ou ${brlCompacto(s.cmvValor)} (${sinal(variacao(s.cmv, a.cmv))} sobre o período anterior)`)
   const r = lojas[1]
   const causa = DESP_CAUSAS[0]
   const massaQueijo = Math.round((DESP_TIPOS[0].share + DESP_TIPOS[1].share) * 100)
