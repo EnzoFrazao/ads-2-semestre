@@ -21,6 +21,12 @@ export function brlCompacto(v) {
   return `R$ ${nf0.format(v)}`
 }
 
+// "semanas" é feminino; "dias" e "meses", masculinos.
+const feminino = (janela) => janela.endsWith('semanas')
+export const nosUltimos = (janela) => (feminino(janela) ? `nas últimas ${janela}` : `nos últimos ${janela}`)
+export const dosUltimos = (janela) => (feminino(janela) ? `das últimas ${janela}` : `dos últimos ${janela}`)
+export const maiuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1)
+
 export const dataCurta = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`
 export const dataLonga = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`
 

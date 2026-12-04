@@ -5,7 +5,7 @@ import { conferencia } from '../data/estoque'
 import { previsaoPedidos } from '../data/previsao'
 import { DESP_CAUSAS, DESP_TIPOS, SABORES } from '../data/custos'
 import { ETAPAS, maiorGargalo, mediaEtapas, ocorrencias } from '../data/kds'
-import { semAcento, brlCent, brlCompacto, pct, dec1, dec2, int, min as fmtMin, sinal } from '../data/format'
+import { semAcento, brlCent, brlCompacto, pct, dec1, dec2, int, min as fmtMin, sinal, nosUltimos, maiuscula } from '../data/format'
 
 // Cérebro simulado do Chef Hut. Tudo é calculado a partir dos mesmos dados do painel, então os
 // números citados batem com as telas. Para ligar uma IA real, basta trocar esta função por uma
@@ -84,7 +84,7 @@ function respostaCmv(per, label) {
   const r = lojas[1]
   const causa = DESP_CAUSAS[0]
   const massaQueijo = Math.round((DESP_TIPOS[0].share + DESP_TIPOS[1].share) * 100)
-  let lead = `O CMV nos últimos ${label}: ${linhas.join(' e ')}. A faixa aceita é ${CMV_MIN}% a ${CMV_MAX}%.`
+  let lead = `O CMV ${nosUltimos(label)}: ${linhas.join(' e ')}. A faixa aceita é ${CMV_MIN}% a ${CMV_MAX}%.`
   const sobe = r.s.cmv > r.a.cmv
   const pistas = sobe
     ? ` Na Renascença o desperdício chegou a ${pct(r.s.despPct, 2)} do faturamento. Massa e queijo são ${massaQueijo}% do que é descartado, e a principal causa é ${causa.nome.toLowerCase()} (${Math.round(causa.share * 100)}%). Isso aponta onde olhar, mas confirme na conferência de estoque antes de concluir.`
@@ -103,7 +103,7 @@ function respostaEntrega(per, label) {
   const folga = (v) => (v > META_ENTREGA ? `${dec1(v - META_ENTREGA)} min acima da meta` : 'dentro da meta')
   const motoboys = abaixo ? ` Nas últimas 4 semanas, ${abaixo} dias de pico tiveram menos de ${MIN_MOTOBOYS} motoboys, o que costuma explicar parte dos atrasos.` : ''
   return {
-    texto: `Do pedido cair na central até o motoboy sair, o tempo nos últimos ${label} é ${fmtMin(h.tempo)} em Holandeses (${folga(h.tempo)}) e ${fmtMin(r.tempo)} na Renascença (${folga(r.tempo)}), para uma meta de ${META_ENTREGA} min. Só ${pct(r.dentro, 0)} dos pedidos da Renascença saem nesse prazo. O pior horário lá é ${NOME_DIA[max.d]} às ${HORAS[max.h]}, com ${max.v} min em média.${motoboys} O tempo até o cliente só existe para o motoboy do iFood (${pct(r.coberturaCliente, 0)} dos pedidos); a cooperativa não informa.`,
+    texto: `Do pedido cair na central até o motoboy sair, o tempo ${nosUltimos(label)} é ${fmtMin(h.tempo)} em Holandeses (${folga(h.tempo)}) e ${fmtMin(r.tempo)} na Renascença (${folga(r.tempo)}), para uma meta de ${META_ENTREGA} min. Só ${pct(r.dentro, 0)} dos pedidos da Renascença saem nesse prazo. O pior horário lá é ${NOME_DIA[max.d]} às ${HORAS[max.h]}, com ${max.v} min em média.${motoboys} O tempo até o cliente só existe para o motoboy do iFood (${pct(r.coberturaCliente, 0)} dos pedidos); a cooperativa não informa.`,
     acao: { tab: 'entrega', label: 'Ver entregas', loja: 'r' },
   }
 }
@@ -115,7 +115,7 @@ function respostaProducao(per, label) {
   const ev = ocorrencias('h', 28)[0]
   const extra = ev ? ` Atenção: houve ${ev.dias} dias fora do padrão, com pico de ${Math.round(ev.pico)} min. Antes de cobrar a equipe, vale checar o equipamento do KDS.` : ''
   return {
-    texto: `Nos últimos ${label}, o pedido leva ${dec1(med.total)} min até o despacho nos Holandeses, para meta de ${META_ENTREGA} min. Por etapa: ${linhas}. A etapa que mais passa da meta é ${g.nome.toLowerCase()} (${dec1(g.excesso)} min). O forno é praticamente fixo, então o ganho está no resto.${extra} A análise é por etapa, não por pessoa, e a Renascença ainda não tem KDS.`,
+    texto: `${maiuscula(nosUltimos(label))}, o pedido leva ${dec1(med.total)} min até o despacho nos Holandeses, para meta de ${META_ENTREGA} min. Por etapa: ${linhas}. A etapa que mais passa da meta é ${g.nome.toLowerCase()} (${dec1(g.excesso)} min). O forno é praticamente fixo, então o ganho está no resto.${extra} A análise é por etapa, não por pessoa, e a Renascença ainda não tem KDS.`,
     acao: { tab: 'producao', label: 'Ver produção' },
   }
 }
@@ -144,7 +144,7 @@ function respostaDesperdicio(per, label) {
   const tipo = DESP_TIPOS[0]
   const causa = DESP_CAUSAS[0]
   return {
-    texto: `Nos últimos ${label}, o desperdício foi de ${brlCompacto(s.desperdicio)}, ${pct(s.despPct, 2)} do faturamento. O maior item é ${tipo.nome.toLowerCase()} (${Math.round(tipo.share * 100)}%) e a principal causa é ${causa.nome.toLowerCase()} (${Math.round(causa.share * 100)}%). Prever melhor as massas é a forma mais direta de reduzir essa perda.`,
+    texto: `${maiuscula(nosUltimos(label))}, o desperdício foi de ${brlCompacto(s.desperdicio)}, ${pct(s.despPct, 2)} do faturamento. O maior item é ${tipo.nome.toLowerCase()} (${Math.round(tipo.share * 100)}%) e a principal causa é ${causa.nome.toLowerCase()} (${Math.round(causa.share * 100)}%). Prever melhor as massas é a forma mais direta de reduzir essa perda.`,
     acao: { tab: 'desperdicio', label: 'Ver desperdício' },
   }
 }
@@ -157,7 +157,7 @@ function respostaVendas(per, label) {
   const ah = somar(selecionar('h', per, 1))
   const ar = somar(selecionar('r', per, 1))
   return {
-    texto: `Nos últimos ${label}, ${R[lider[0]]} lidera com ${brlCompacto(lider[1].bruto)}, ${pct(dif, 0)} a mais que ${R[outra[0]]} (${brlCompacto(outra[1].bruto)}). O ticket médio é ${brlCent(h.ticket)} em Holandeses e ${brlCent(r.ticket)} na Renascença. Em crescimento sobre o período anterior: Holandeses ${sinal(variacao(h.bruto, ah.bruto))} e Renascença ${sinal(variacao(r.bruto, ar.bruto))}.`,
+    texto: `${maiuscula(nosUltimos(label))}, ${R[lider[0]]} lidera com ${brlCompacto(lider[1].bruto)}, ${pct(dif, 0)} a mais que ${R[outra[0]]} (${brlCompacto(outra[1].bruto)}). O ticket médio é ${brlCent(h.ticket)} em Holandeses e ${brlCent(r.ticket)} na Renascença. Em crescimento sobre o período anterior: Holandeses ${sinal(variacao(h.bruto, ah.bruto))} e Renascença ${sinal(variacao(r.bruto, ar.bruto))}.`,
     acao: { tab: 'geral', label: 'Ver comparativo' },
   }
 }

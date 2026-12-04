@@ -7,7 +7,7 @@ import { porDiaSemana, mensal, serie, variacao } from '../data/metrics'
 import { DIAS } from '../data/daily'
 import { SABORES } from '../data/custos'
 import { chavesMes } from '../data/previsao'
-import { brlCent, brlCompacto, int } from '../data/format'
+import { brlCent, brlCompacto, int, nosUltimos } from '../data/format'
 import PicoPedidos from '../components/PicoPedidos'
 import Card from '../components/Card'
 import KpiCard from '../components/KpiCard'
@@ -41,7 +41,7 @@ export default function VendasMix() {
   return (
     <div className="secao">
       <div className="kpis">
-        <KpiCard i={0} icone={ShoppingBag} rotulo="Pedidos" valor={atual.pedidos} formato={int} delta={variacao(atual.pedidos, anterior.pedidos)} nota={`nos últimos ${label}`} />
+        <KpiCard i={0} icone={ShoppingBag} rotulo="Pedidos" valor={atual.pedidos} formato={int} delta={variacao(atual.pedidos, anterior.pedidos)} nota={nosUltimos(label)} />
         <KpiCard i={1} icone={CircleDollarSign} rotulo="Ticket médio" valor={atual.ticket} formato={brlCent} delta={variacao(atual.ticket, anterior.ticket)} />
         <KpiCard i={2} icone={Pizza} rotulo="Sabor líder" valor={ranking[0]?.total || 0} formato={(v) => `${int(v)}`} nota={`${ranking[0]?.nome}, pedidos estimados`} />
         <KpiCard i={3} icone={CalendarDays} rotulo="Dia mais forte" valor={0} formato={() => diaForte} nota="maior faturamento médio" />

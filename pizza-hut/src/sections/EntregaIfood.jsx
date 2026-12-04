@@ -5,7 +5,7 @@ import { useTheme } from '../theme/ThemeProvider'
 import { mediaPond, serie, variacao } from '../data/metrics'
 import { DAILY, DIAS, HORAS, META_ENTREGA, MIN_MOTOBOYS, mapaTempo } from '../data/daily'
 import { SELO, avaliarSelo, nivelSuper } from '../data/alertas'
-import { dataCurta, dec1, dec2, min, pct } from '../data/format'
+import { dataCurta, dec1, dec2, min, pct, nosUltimos, dosUltimos } from '../data/format'
 import { nivelDespacho } from '../data/kds'
 import Card, { Status } from '../components/Card'
 import KpiCard from '../components/KpiCard'
@@ -101,7 +101,7 @@ export default function EntregaIfood() {
         <KpiCard i={0} icone={Timer} rotulo="Pedido até despacho" valor={atual.tempo} formato={(v) => min(v)} delta={variacao(atual.tempo, anterior.tempo)} inverso status={{ nivel: nivelDespacho(atual.tempo), texto: nivelDespacho(atual.tempo) === 'ok' ? 'Na meta' : 'Acima da meta' }} nota={`meta de ${META_ENTREGA} min`} />
         <KpiCard i={1} icone={Clock3} rotulo="Mediana dos dias" valor={atual.tempoMediana} formato={(v) => min(v)} nota="dia típico, sem picos" />
         <KpiCard i={2} icone={Award} rotulo="Dentro da meta" valor={atual.dentro} formato={(v) => pct(v, 0)} delta={variacao(atual.dentro, anterior.dentro)} nota={`despachados em até ${META_ENTREGA} min`} />
-        <KpiCard i={3} icone={Hourglass} rotulo="Acima da meta" valor={atual.atrasos} formato={(v) => pct(v, 0)} delta={variacao(atual.atrasos, anterior.atrasos)} inverso nota={`nos últimos ${label}`} />
+        <KpiCard i={3} icone={Hourglass} rotulo="Acima da meta" valor={atual.atrasos} formato={(v) => pct(v, 0)} delta={variacao(atual.atrasos, anterior.atrasos)} inverso nota={nosUltimos(label)} />
         <KpiCard i={4} icone={MapPinned} rotulo="Com tempo até o cliente" valor={atual.coberturaCliente} formato={(v) => pct(v, 0)} nota="só motoboy iFood" />
         <KpiCard i={5} icone={Bike} rotulo="Motoboys (sex a dom)" valor={mediaMoto} formato={(v) => dec1(v)} status={diasAbaixo ? { nivel: diasAbaixo >= 3 ? 'bad' : 'warn', texto: `${diasAbaixo} dias abaixo de ${MIN_MOTOBOYS}` } : { nivel: 'ok', texto: 'Escala completa' }} nota="Renascença, 4 semanas" />
       </div>
@@ -186,7 +186,7 @@ export default function EntregaIfood() {
       <Card
         i={6}
         title="Selo SUPER do iFood"
-        sub={`Indicadores dos últimos ${label}. O painel oficial do iFood é a referência final.`}
+        sub={`Indicadores ${dosUltimos(label)}. O painel oficial do iFood é a referência final.`}
         right={<Status nivel={statusSelo}>{rotuloSelo}</Status>}
       >
         <div className="grade g-super">

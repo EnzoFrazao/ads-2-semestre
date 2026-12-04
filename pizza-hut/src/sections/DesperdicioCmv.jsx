@@ -5,7 +5,7 @@ import { useTheme } from '../theme/ThemeProvider'
 import { selecionar, serie, somar, variacao } from '../data/metrics'
 import { CMV_MAX, CMV_MIN } from '../data/daily'
 import { DESP_CAUSAS, DESP_TIPOS } from '../data/custos'
-import { brl, brlCompacto, dec1, pct } from '../data/format'
+import { brl, brlCompacto, dec1, pct, nosUltimos } from '../data/format'
 import Card, { Status } from '../components/Card'
 import KpiCard from '../components/KpiCard'
 import Chart, { NOME_LOJA, eixoCat, eixoVal, grade, legenda, lojasVisiveis, serieLinha } from '../components/Chart'
@@ -121,7 +121,7 @@ export default function DesperdicioCmv() {
       </div>
 
       <div className="grade g-2e">
-        <Card i={3} title="Desperdício por tipo" sub={`Valor jogado fora nos últimos ${label}`}>
+        <Card i={3} title="Desperdício por tipo" sub={`Valor jogado fora ${nosUltimos(label)}`}>
           <Chart
             label="Mapa de árvore do desperdício por tipo de insumo"
             height={290}

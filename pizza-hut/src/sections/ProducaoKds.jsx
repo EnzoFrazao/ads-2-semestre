@@ -7,7 +7,7 @@ import { useTheme } from '../theme/ThemeProvider'
 import { DIAS, LOJAS, META_ENTREGA } from '../data/daily'
 import { PERIODOS, mediaPond, selecionar, serie, variacao } from '../data/metrics'
 import { ETAPAS, etapaPorDia, maiorGargalo, mediaEtapas, nivelDespacho, nivelEtapa, ocorrencias } from '../data/kds'
-import { dataCurta, dec1, min } from '../data/format'
+import { dataCurta, dec1, min, dosUltimos } from '../data/format'
 import Card, { Pill, Status } from '../components/Card'
 import KpiCard from '../components/KpiCard'
 import Chart, { eixoCat, eixoVal, grade, legenda } from '../components/Chart'
@@ -38,7 +38,7 @@ export default function ProducaoKds() {
   const pior = ocorrencias('h', 400).sort((a, b) => b.pico - a.pico)[0]
   const sextas = rows.filter((r) => r.dow === 4 && !foraPadrao.has(r.date))
   const cenarios = {
-    media: { med, texto: `Média dos últimos ${label}. O relógio começa quando o pedido cai e para quando o motoboy sai.` },
+    media: { med, texto: `Média ${dosUltimos(label)}. O relógio começa quando o pedido cai e para quando o motoboy sai.` },
     sexta: { med: mediaEtapas(sextas), texto: 'Média das sextas do período, o dia mais pesado da semana.' },
     ...(pior
       ? {
@@ -115,7 +115,7 @@ export default function ProducaoKds() {
       </div>
 
       <div className="grade g-2e">
-        <Card i={1} title="Onde o tempo se perde" sub={`Média dos últimos ${label} contra a meta de cada etapa, em minutos`}>
+        <Card i={1} title="Onde o tempo se perde" sub={`Média ${dosUltimos(label)} contra a meta de cada etapa, em minutos`}>
           <Chart
             label="Barras do tempo médio de cada etapa contra a meta"
             height={290}

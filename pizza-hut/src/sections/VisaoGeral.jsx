@@ -5,7 +5,7 @@ import { useTheme } from '../theme/ThemeProvider'
 import { selecionar, serie, somaCampo, somar, porDiaSemana, variacao } from '../data/metrics'
 import { CMV_MAX, CMV_MIN, DIAS } from '../data/daily'
 import { sinais } from '../data/alertas'
-import { brl, brlCent, brlCompacto, int, min, pct } from '../data/format'
+import { brl, brlCent, brlCompacto, int, min, pct, nosUltimos } from '../data/format'
 import Card from '../components/Card'
 import KpiCard from '../components/KpiCard'
 import Chart, { eixoCat, eixoVal, grade, legenda, lojasVisiveis, serieBarra, serieLinha } from '../components/Chart'
@@ -32,7 +32,7 @@ export default function VisaoGeral() {
     <div className="secao">
       <div className="kpis">
         <KpiCard i={0} icone={CircleDollarSign} rotulo="Faturamento bruto" valor={atual.bruto} formato={(v) => brlCompacto(v)} delta={variacao(atual.bruto, anterior.bruto)} spark={totais} nota={`vs. ${label} anteriores`} />
-        <KpiCard i={1} icone={ShoppingBag} rotulo="Pedidos" valor={atual.pedidos} formato={(v) => int(v)} delta={variacao(atual.pedidos, anterior.pedidos)} nota={`nos últimos ${label}`} />
+        <KpiCard i={1} icone={ShoppingBag} rotulo="Pedidos" valor={atual.pedidos} formato={(v) => int(v)} delta={variacao(atual.pedidos, anterior.pedidos)} nota={nosUltimos(label)} />
         <KpiCard i={2} icone={Percent} rotulo="Ticket médio" valor={atual.ticket} formato={(v) => brlCent(v)} delta={variacao(atual.ticket, anterior.ticket)} />
         <KpiCard i={3} icone={Percent} rotulo="CMV" valor={atual.cmv} formato={(v) => pct(v)} delta={variacao(atual.cmv, anterior.cmv)} inverso status={statusCmv} complemento={`${brlCompacto(atual.cmvValor)} em mercadoria`} nota="faixa de 28% a 32%" />
         <KpiCard i={4} icone={Timer} rotulo="Pedido até despacho" valor={atual.tempo} formato={(v) => min(v)} delta={variacao(atual.tempo, anterior.tempo)} inverso nota={`meta de 15 min, ${pct(atual.dentro, 0)} dentro`} />

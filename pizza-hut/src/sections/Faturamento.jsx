@@ -6,7 +6,7 @@ import { selecionar, somar, variacao } from '../data/metrics'
 import { faturamentoMensal, chavesMes } from '../data/previsao'
 import { CANAIS } from '../data/custos'
 import { LOJAS } from '../data/daily'
-import { brl, brlCompacto, dataLonga, int, pct } from '../data/format'
+import { brl, brlCompacto, dataLonga, int, pct, nosUltimos } from '../data/format'
 import Card, { Pill } from '../components/Card'
 import KpiCard from '../components/KpiCard'
 import DataTable from '../components/DataTable'
@@ -89,7 +89,7 @@ export default function Faturamento() {
             })}
           />
         </Card>
-        <Card i={2} title="Faturamento por canal" sub={`Bruto nos últimos ${label}`}>
+        <Card i={2} title="Faturamento por canal" sub={`Bruto ${nosUltimos(label)}`}>
           <Chart
             label="Rosca do faturamento por canal de venda"
             height={260}
