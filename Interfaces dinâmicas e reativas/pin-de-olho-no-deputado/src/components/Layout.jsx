@@ -12,7 +12,7 @@ export default function Layout() {
       <header className="bg-tinta text-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
           <Link to="/" className="flex items-center gap-2 font-extrabold tracking-tight">
-            <img src="/favicon.svg" alt="" className="h-8 w-8" />
+            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-8 w-8" />
             <span>De olho no deputado</span>
           </Link>
           <nav aria-label="Principal" className="flex items-center gap-1">
