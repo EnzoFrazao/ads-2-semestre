@@ -1,6 +1,6 @@
 # Sistema implementado
 
-**Última verificação:** 2026-12-01
+**Última verificação:** 2026-12-07
 **Referência:** `working-tree`
 
 ## Finalidade e unidade executável
@@ -18,6 +18,9 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 | `entrega6-consumo-api-pokeapi` | 6 (Sem. 13) | `fetch`, estados de carregando, erro e vazio |
 | `entrega7-projeto-parcial` | 7 (Sem. 14) | Esqueleto do projeto final, Context API (tema) |
 | `entrega8-projeto-final-deploy` | 8 (Sem. 15/16) | Projeto final completo, pronto para deploy |
+| `pin-de-olho-no-deputado` | Pin TechX (slide 6) | Gastos da cota parlamentar, API da Câmara |
+
+`pin-techx-apresentacao/` guarda o material da defesa (fala, perguntas, PDF e Word); não é código.
 
 ## Stack e entrypoints
 
@@ -37,11 +40,16 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 - Entregas 6, 7 e 8 chamam a PokéAPI (`https://pokeapi.co/api/v2`) direto do navegador; a chamada
   fica em `src/services/`.
 - A entrega 8 evolui a 7 (mesma base, copiada): ela acrescenta detalhes, busca, paginação e favoritos.
+- `pin-de-olho-no-deputado` chama a API de Dados Abertos da Câmara
+  (`https://dadosabertos.camara.leg.br/api/v2`) por `src/services/camara.js`, com fila de 3 requisições
+  e novas tentativas (a API responde 429 sem CORS). Mesma stack da entrega 8, sem tema escuro.
 
 ## Estado, persistência e integrações
 
-- `localStorage`: tema (`tema`) nas entregas 7 e 8; favoritos (`favoritos`) na 8.
-- Context API: `ThemeContext`/`ThemeProvider` (7 e 8), `FavoritesContext`/`FavoritesProvider` (8).
+- `localStorage`: tema (`tema`) nas entregas 7 e 8; favoritos (`favoritos`) na 8; deputados acompanhados
+  (`de-olho:acompanhados`) no projeto do Pin.
+- Context API: `ThemeContext`/`ThemeProvider` (7 e 8), `FavoritesContext`/`FavoritesProvider` (8),
+  `AcompanhadosContext`/`AcompanhadosProvider` (Pin).
 - Não há backend, autenticação nem banco.
 
 ## Deploy
@@ -49,10 +57,11 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 - A entrega 8 está publicada na Netlify (https://pokedex-ads-interfaces.netlify.app), por deploy
   manual da pasta `dist` com a Netlify CLI. Não há integração contínua: um novo deploy exige
   `npm run build` e `netlify deploy --prod --dir dist`.
+- `pin-de-olho-no-deputado` não está publicado (P-001); tem `public/_redirects`.
 - Fallback de SPA: `public/_redirects` (Netlify, em uso) e `vercel.json` (Vercel, alternativa; o
   Root Directory seria a pasta da entrega 8).
 
 ## Restrições e lacunas
 
-- Sem testes automatizados (ver `testing.md`).
+- Entregas sem testes automatizados; o projeto do Pin testa só as funções puras (ver `testing.md`).
 - `node_modules/` e `dist/` não são versionados.

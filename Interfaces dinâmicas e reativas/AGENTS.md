@@ -3,6 +3,9 @@
 Oito projetos Vite + React independentes (`entrega1-*` a `entrega8-*`). Rodar numa pasta:
 `npm install && npm run dev`. Gates: `npm run build` e `npm run lint`.
 
+`pin-de-olho-no-deputado/` é o projeto do Pin TechX (mesma stack); gate extra: `npm test`.
+`pin-techx-apresentacao/` é material da defesa, não código.
+
 ## Memória técnica
 
 1. Leia `specs/README.md`.
