@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import AtividadeRecente from './components/sections/AtividadeRecente.jsx'
+import Contato from './components/sections/Contato.jsx'
 import Experiencia from './components/sections/Experiencia.jsx'
 import Footer from './components/sections/Footer.jsx'
 import Habilidades from './components/sections/Habilidades.jsx'
@@ -12,8 +13,8 @@ export default function App() {
   // Link com âncora (ex.: .../#projetos): o navegador tenta rolar antes de o React desenhar
   // as seções, então a rolagem é refeita aqui, depois da primeira renderização.
   useEffect(() => {
-    const alvo = window.location.hash && document.getElementById(window.location.hash.slice(1))
-    alvo?.scrollIntoView()
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView()
   }, [])
 
   return (
@@ -26,6 +27,7 @@ export default function App() {
         <Projetos />
         <AtividadeRecente />
         <Experiencia />
+        <Contato />
       </main>
       <Footer />
     </div>
