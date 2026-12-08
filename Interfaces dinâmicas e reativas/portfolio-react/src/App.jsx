@@ -1,10 +1,21 @@
+import { useEffect } from 'react'
+import AtividadeRecente from './components/sections/AtividadeRecente.jsx'
+import Experiencia from './components/sections/Experiencia.jsx'
 import Footer from './components/sections/Footer.jsx'
 import Habilidades from './components/sections/Habilidades.jsx'
 import Hero from './components/sections/Hero.jsx'
 import Navbar from './components/sections/Navbar.jsx'
+import Projetos from './components/sections/Projetos.jsx'
 
 // O App só compõe as seções; cada uma cuida do próprio conteúdo e estado.
 export default function App() {
+  // Link com âncora (ex.: .../#projetos): o navegador tenta rolar antes de o React desenhar
+  // as seções, então a rolagem é refeita aqui, depois da primeira renderização.
+  useEffect(() => {
+    const alvo = window.location.hash && document.getElementById(window.location.hash.slice(1))
+    alvo?.scrollIntoView()
+  }, [])
+
   return (
     <div className="fundo-grade relative min-h-screen overflow-x-clip">
       <FundoAmbiente />
@@ -12,6 +23,9 @@ export default function App() {
       <main className="relative">
         <Hero />
         <Habilidades />
+        <Projetos />
+        <AtividadeRecente />
+        <Experiencia />
       </main>
       <Footer />
     </div>

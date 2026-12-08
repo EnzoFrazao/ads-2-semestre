@@ -12,7 +12,9 @@ export function useSecaoAtiva(ids) {
           if (entrada.isIntersecting) setAtiva(entrada.target.id)
         })
       },
-      { threshold: 0.4 },
+      // Faixa fina no meio da tela: a seção que cruza essa faixa é a ativa.
+      // (Com um limite de visibilidade, o menu travava quando a altura da página mudava.)
+      { rootMargin: '-45% 0px -54% 0px' },
     )
     chave.split(',').forEach((id) => {
       const secao = document.getElementById(id)
