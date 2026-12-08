@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* A navbar fixa não cobre o título da seção ao navegar por âncora. */
+  section {
+    scroll-margin-top: 4rem;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-neon;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-void;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-sm bg-neon;
+  }
+}
+
+@layer components {
+  /* Grade de fundo do protótipo. */
+  .fundo-grade {
+    background-image:
+      linear-gradient(rgba(0, 255, 135, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 135, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
+
+/* Respeita quem prefere menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

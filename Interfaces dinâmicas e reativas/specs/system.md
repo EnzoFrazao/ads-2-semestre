@@ -18,6 +18,7 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 | `entrega6-consumo-api-pokeapi` | 6 (Sem. 13) | `fetch`, estados de carregando, erro e vazio |
 | `entrega7-projeto-parcial` | 7 (Sem. 14) | Esqueleto do projeto final, Context API (tema) |
 | `entrega8-projeto-final-deploy` | 8 (Sem. 15/16) | Projeto final completo, pronto para deploy |
+| `portfolio-react` | Portfólio | Página única do portfólio do Figma, sem roteador |
 | `pin-de-olho-no-deputado` | Pin TechX (slide 6) | Gastos da cota parlamentar, API da Câmara |
 
 `pin-techx-apresentacao/` guarda o material da defesa (fala, perguntas, PDF e Word); não é código.
@@ -27,7 +28,9 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 - React 19, Vite 8, `oxlint`; entrypoint `src/main.jsx` em cada projeto.
 - Tailwind CSS **3.4** (entregas 2 a 8), com `tailwind.config.js` e `postcss.config.js`. A versão 3 foi
   escolhida porque os enunciados pedem a diretiva `content` do `tailwind.config.js`.
-- `react-router-dom` nas entregas 5, 7 e 8.
+- `react-router-dom` nas entregas 5, 7 e 8 (o portfólio não usa roteador).
+- Portfólio: fontes Orbitron, Inter e JetBrains Mono (`@fontsource-variable`), tokens do Figma no
+  `tailwind.config.js`, classes de cor completas em `src/lib/cores.js`, testes `node --test "src/**/*.test.js"`.
 - Entrega 1 usa CSS simples (o Tailwind só entra na entrega 2).
 - Fonte Inter autohospedada (`@fontsource-variable/inter`, importada em `src/main.jsx`) nas oito entregas;
   o Tailwind das entregas 2 a 8 acrescenta as animações `fade-up` e `float` e o `index.css` respeita
@@ -43,6 +46,9 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 - `pin-de-olho-no-deputado` chama a API de Dados Abertos da Câmara
   (`https://dadosabertos.camara.leg.br/api/v2`) por `src/services/camara.js`, com fila de 3 requisições
   e novas tentativas (a API responde 429 sem CORS). Mesma stack da entrega 8, sem tema escuro.
+
+- O portfólio chama a API do GitHub (`/users/EnzoFrazao/repos`, sem token) em `src/services/github.js`;
+  HTTP 403 (limite de 60/h por IP) vira mensagem de erro na seção.
 
 ## Estado, persistência e integrações
 
@@ -61,6 +67,9 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
   `.github/workflows/ci-cd.yml` a cada push na `main` (testes, lint e build com
   `--base=/ads-2-semestre/de-olho-no-deputado/`). `github-pages-404.html` vira o `404.html` da raiz do
   site e devolve as rotas do app (`?rota=`), restauradas em `src/main.jsx`.
+- O portfólio vai ao GitHub Pages em `/ads-2-semestre/portfolio/` pelo workflow `.github/workflows/ci-cd.yml`
+  (`npm ci`, `test`, `lint` e `build --base=/ads-2-semestre/portfolio/`). Página única: não precisa de
+  fallback de SPA.
 - Fallback de SPA: `public/_redirects` (Netlify, em uso) e `vercel.json` (Vercel, alternativa; o
   Root Directory seria a pasta da entrega 8).
 

@@ -1,5 +1,11 @@
 # Marcos do projeto
 
+## 2026-12-08 — portfólio em React
+
+- O portfólio prototipado no Figma virou `portfolio-react/`: página única, JSX + Tailwind 3.4, filtro,
+  modal, API do GitHub e formulário validado ([design](changes/2026-12-07-portfolio-react.md)).
+- Conteúdo conferido com o currículo e o GitHub; publicação no GitHub Pages pelo workflow do repositório.
+
 ## 2026-12-01 — as 8 entregas de React
 
 - Criadas as entregas 1 a 8 a partir dos enunciados do EAD (curso FRONTEND FAIXAS AZUIS), cada uma
