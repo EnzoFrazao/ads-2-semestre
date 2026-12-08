@@ -19,3 +19,4 @@
 
 - Criado `pin-de-olho-no-deputado/` (cota parlamentar, API da Câmara) para o slide 6 da defesa.
 - Primeira proposta (previsão de calor) descartada pelo aluno antes de entrar no Git.
+- Publicado no GitHub Pages (https://enzofrazao.github.io/ads-2-semestre/de-olho-no-deputado/); QR no slide final.

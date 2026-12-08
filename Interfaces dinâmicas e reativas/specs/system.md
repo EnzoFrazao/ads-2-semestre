@@ -57,7 +57,10 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 - A entrega 8 está publicada na Netlify (https://pokedex-ads-interfaces.netlify.app), por deploy
   manual da pasta `dist` com a Netlify CLI. Não há integração contínua: um novo deploy exige
   `npm run build` e `netlify deploy --prod --dir dist`.
-- `pin-de-olho-no-deputado` não está publicado (P-001); tem `public/_redirects`.
+- `pin-de-olho-no-deputado` está no GitHub Pages (https://enzofrazao.github.io/ads-2-semestre/de-olho-no-deputado/), publicado pelo
+  `.github/workflows/ci-cd.yml` a cada push na `main` (testes, lint e build com
+  `--base=/ads-2-semestre/de-olho-no-deputado/`). `github-pages-404.html` vira o `404.html` da raiz do
+  site e devolve as rotas do app (`?rota=`), restauradas em `src/main.jsx`.
 - Fallback de SPA: `public/_redirects` (Netlify, em uso) e `vercel.json` (Vercel, alternativa; o
   Root Directory seria a pasta da entrega 8).
 

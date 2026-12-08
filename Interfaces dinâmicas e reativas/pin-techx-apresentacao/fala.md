@@ -69,4 +69,4 @@ serve**; o projeto entra só no slide 6.
 > Resumindo: componentes montam a tela, o estado a mantém viva e os efeitos a conectam ao mundo.
 > Obrigado! Fico à disposição para as perguntas.
 
-*[O QR só entra depois que o De olho no deputado for publicado. Aí acrescente: "O QR code leva ao app no ar".]*
+*[Aponte para o QR e acrescente: "O QR code leva ao app no ar". Ele abre https://enzofrazao.github.io/ads-2-semestre/de-olho-no-deputado/]*

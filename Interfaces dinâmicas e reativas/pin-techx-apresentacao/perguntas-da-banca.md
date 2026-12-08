@@ -238,8 +238,9 @@ conferência manual no navegador com 390 e 1280 px. Os componentes não têm tes
 num celular de verdade. A comparação foi testada com o Piauí; estados grandes não.
 
 **39. Como o projeto vai ao ar?** ⭐
-`npm run build` gera a pasta `dist`. O fallback de SPA está em `public/_redirects` (Netlify), mas **o app
-ainda não foi publicado**. Se publicar antes da defesa, atualize esta resposta.
+No GitHub Pages, pelo GitHub Actions: a cada push na `main`, o CI roda testes, lint e build e publica em
+`/ads-2-semestre/de-olho-no-deputado/`. O Pages não conhece rotas de SPA, então um `404.html` devolve o
+endereço para o app, que restaura a rota. O QR do último slide abre o app.
 
 **40. Gastar acima da média é errado?**
 Não necessariamente: quem mora longe de Brasília gasta mais com passagem. O app mostra o dado; a página

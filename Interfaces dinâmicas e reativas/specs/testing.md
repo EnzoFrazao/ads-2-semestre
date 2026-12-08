@@ -39,6 +39,7 @@ manualmente em Chrome (build de produção via `npm run preview`), em 2026-12-01
 ## Lacunas
 
 - Nenhum teste automatizado de componente ou de integração.
+- Pin: produção conferida em 2026-12-07 (raiz, rota recarregada, 404 do site; QR do slide decodificado).
 - Pin: comparação estadual não testada em estados grandes (ex.: SP); não testado em celular real.
 - Produção (entrega 8) conferida só em 2026-12-01: `/`, `/pokemon/pikachu`, `/favoritos` e uma rota
   inexistente respondem 200 e o Pikachu carrega da PokéAPI. Sem monitoramento depois disso.
