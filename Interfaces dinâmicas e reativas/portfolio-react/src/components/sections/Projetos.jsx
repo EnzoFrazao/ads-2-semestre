@@ -64,7 +64,19 @@ export default function Projetos() {
                 </li>
               ))}
             </ul>
-            <Button href={projeto.link}>ver no GitHub ↗</Button>
+            {projeto.fechado && (
+              <p className="mb-6 font-mono text-xs text-muted">
+                Código fechado: projeto de empresa ou cliente, sem repositório público.
+              </p>
+            )}
+            <div className="flex flex-wrap gap-3">
+              {projeto.link && <Button href={projeto.link}>ver no GitHub ↗</Button>}
+              {projeto.demo && (
+                <Button variante="contorno" href={projeto.demo}>
+                  ver no ar ↗
+                </Button>
+              )}
+            </div>
           </>
         )}
       </Modal>

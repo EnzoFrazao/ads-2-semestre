@@ -8,7 +8,7 @@ export default function ProjectCard({ projeto, onAbrir }) {
     <button
       type="button"
       onClick={() => onAbrir(projeto.id)}
-      className={`group relative block w-full rounded-sm border border-borda bg-card p-6 text-left transition-all duration-300 hover:scale-[1.02] ${c.hoverCard}`}
+      className={`group relative flex h-full w-full flex-col rounded-sm border border-borda bg-card p-6 text-left transition-all duration-300 hover:scale-[1.02] ${c.hoverCard}`}
     >
       <div className="mb-3 flex items-start justify-between">
         <span className="text-2xl" aria-hidden="true">
@@ -27,8 +27,9 @@ export default function ProjectCard({ projeto, onAbrir }) {
           </span>
         ))}
       </div>
-      <span className="mt-4 block font-mono text-xs text-muted transition-colors group-hover:text-fg-dim">
-        ver detalhes →
+      <span className="mt-auto flex items-center justify-between gap-2 pt-4 font-mono text-xs text-muted">
+        <span className="transition-colors group-hover:text-fg-dim">ver detalhes →</span>
+        {projeto.fechado && <span>código fechado</span>}
       </span>
       <div
         className={`absolute bottom-0 left-0 h-0.5 w-0 rounded-b-sm bg-gradient-to-r from-transparent to-transparent transition-all duration-500 group-hover:w-full ${c.linha}`}

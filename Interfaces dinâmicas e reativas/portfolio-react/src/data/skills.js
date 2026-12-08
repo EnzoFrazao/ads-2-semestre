@@ -19,4 +19,9 @@ export const conceitos = [
   'MVC',
   'SOLID',
   'Clean Architecture',
+  'Agentes de IA',
+  'APIs de LLM',
+  'Prompt engineering',
+  'Visão computacional',
+  'Power BI',
 ]

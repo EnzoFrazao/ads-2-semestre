@@ -33,17 +33,18 @@ export default function Hero() {
             className={`mb-4 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-black leading-tight ${glitch ? 'animate-glitch' : ''}`}
           >
             <span className="text-fg">Enzo</span>{' '}
-            <span className="text-neon [text-shadow:0_0_30px_#00ff8766]">Frazão</span>
+            {/* A Orbitron desenha o til como um traço inclinado ("Frazào"); o protótipo do Figma usa "Frazao". */}
+            <span className="text-neon [text-shadow:0_0_30px_#00ff8766]">Frazao</span>
           </h1>
 
           <p className="mb-6 font-mono text-lg text-cyan">
-            Backend Developer & Software Engineer<span className="animate-blink text-neon">|</span>
+            Backend & Applied AI Engineer<span className="animate-blink text-neon">|</span>
           </p>
 
           <p className="mb-8 max-w-md text-base leading-relaxed text-fg-dim">
-            Desenvolvedor backend apaixonado por construir sistemas robustos e escaláveis. Fundador da{' '}
-            <span className="text-neon">SafeWork</span> — plataforma de IA para segurança ocupacional. Atualmente
-            desenvolvendo soluções para o <span className="text-cyan">Governo do Maranhão</span>.
+            Desenvolvedor que constrói sistemas back-end, automações e agentes de IA. Fundador da{' '}
+            <span className="text-neon">SafeWork</span> — visão computacional para segurança do trabalho. Hoje
+            desenvolvo o Agiliza Transparência para o <span className="text-cyan">Governo do Maranhão</span>.
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -78,12 +79,12 @@ function Terminal() {
           <p className="text-fg">enzo_frazao_vencio</p>
           <Comando>cat skills.json</Comando>
           <p className="text-borda">{'{'}</p>
-          <ParJson chave="backend" valor="PHP, Java, Python" cor="text-neon" virgula />
+          <ParJson chave="backend" valor="Python, PHP, Laravel" cor="text-neon" virgula />
           <ParJson chave="infra" valor="Docker, Redis, PostgreSQL" cor="text-purple-500" virgula />
-          <ParJson chave="ai" valor="n8n, Computer Vision" cor="text-amber-500" />
+          <ParJson chave="ai" valor="n8n, LLMs, Computer Vision" cor="text-amber-500" />
           <p className="text-borda">{'}'}</p>
           <Comando>echo $LOCATION</Comando>
-          <p className="text-fg">Maranhão, Brasil 🇧🇷</p>
+          <p className="text-fg">São Luís, MA 🇧🇷</p>
           <Comando>status</Comando>
           <p>
             <span className="text-neon">●</span> <span className="text-fg">open to work & collab</span>
@@ -98,7 +99,7 @@ function Terminal() {
       </div>
       <div className="absolute -top-6 left-0 animate-float rounded-sm border border-neon/20 bg-card p-4 shadow-[0_0_20px_#00ff8718] [animation-delay:2s] sm:-left-6">
         <p className="font-display text-2xl font-bold text-neon">2+</p>
-        <p className="font-mono text-xs text-fg-dim">anos exp.</p>
+        <p className="font-mono text-xs text-fg-dim">anos de código</p>
       </div>
     </div>
   )
