@@ -7,6 +7,7 @@ on:
       - "atividade-ci-cd/**"
       - "pizza-hut/**"
       - "Desenvolvimento para Web/pin-cardapio-carrinho/**"
+      - "Interfaces dinâmicas e reativas/pin-de-olho-no-deputado/**"
       - ".github/workflows/ci-cd.yml"
   workflow_dispatch:
 
@@ -46,6 +47,20 @@ jobs:
           mkdir -p ../../atividade-ci-cd/dist/oxycantina
           cp index.html style.css dados.js logica.js app.js ../../atividade-ci-cd/dist/oxycantina/
           cp -r fotos ../../atividade-ci-cd/dist/oxycantina/fotos
+      # De olho no deputado (React, Pin TechX) é publicado na subpasta /de-olho-no-deputado/.
+      # O 404.html da raiz devolve as rotas do app para ele (o Pages não conhece rotas de SPA).
+      - name: Testes, lint e build do De olho no deputado
+        working-directory: Interfaces dinâmicas e reativas/pin-de-olho-no-deputado
+        run: |
+          npm ci
+          npm test
+          npm run lint
+          npm run build -- --base=/ads-2-semestre/de-olho-no-deputado/
+      - name: Junta o De olho no deputado ao site
+        working-directory: Interfaces dinâmicas e reativas/pin-de-olho-no-deputado
+        run: |
+          cp -r dist ../../atividade-ci-cd/dist/de-olho-no-deputado
+          cp github-pages-404.html ../../atividade-ci-cd/dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: atividade-ci-cd/dist

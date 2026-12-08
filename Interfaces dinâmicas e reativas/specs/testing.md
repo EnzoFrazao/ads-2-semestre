@@ -1,6 +1,6 @@
 # Estratégia e mapa de testes
 
-**Última verificação:** 2026-12-01
+**Última verificação:** 2026-12-07
 
 ## Gates
 
@@ -10,6 +10,8 @@ Em cada pasta `entregaN-*/`:
 |---|---|
 | `npm run build` | O projeto compila para produção sem erro |
 | `npm run lint` | `oxlint` sem avisos |
+
+Em `pin-de-olho-no-deputado/`, também `npm test` (`node --test src/lib/despesas.test.js`, 6 testes).
 
 ## Responsabilidade por camada
 
@@ -32,9 +34,11 @@ manualmente em Chrome (build de produção via `npm run preview`), em 2026-12-01
 | Capability | Evidência | Situação |
 |---|---|---|
 | `core` | `npm run build` e `npm run lint` por pasta; conferência manual acima | Implementada, sem teste automatizado |
+| `de-olho-no-deputado` | `npm test` (somas); build e lint; conferência manual em 2026-12-07 (lista PI, busca sem acento, deputado 2026, comparação PI, acompanhar, 404, deputado inexistente, 390 e 1280 px); totais conferidos com script Python | Implementada; componentes sem teste automatizado |
 
 ## Lacunas
 
 - Nenhum teste automatizado de componente ou de integração.
+- Pin: comparação estadual não testada em estados grandes (ex.: SP); não testado em celular real.
 - Produção (entrega 8) conferida só em 2026-12-01: `/`, `/pokemon/pikachu`, `/favoritos` e uma rota
   inexistente respondem 200 e o Pikachu carrega da PokéAPI. Sem monitoramento depois disso.

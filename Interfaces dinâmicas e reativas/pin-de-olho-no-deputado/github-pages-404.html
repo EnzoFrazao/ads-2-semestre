@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página não encontrada</title>
+    <script>
+      // 404 da raiz do site no GitHub Pages (o CI copia este arquivo para dist/404.html).
+      // Endereços do De olho no deputado voltam para o app, que restaura a rota pelo ?rota=.
+      ;(function () {
+        var app = '/ads-2-semestre/de-olho-no-deputado'
+        var caminho = window.location.pathname
+        if (caminho.indexOf(app + '/') === 0) {
+          var rota = caminho.slice(app.length) + window.location.search
+          window.location.replace(app + '/?rota=' + encodeURIComponent(rota))
+        }
+      })()
+    </script>
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 2rem">
+    <h1>Página não encontrada</h1>
+    <p><a href="/ads-2-semestre/">Voltar para o início do site</a></p>
+  </body>
+</html>
