@@ -45,7 +45,7 @@ Não é entrega do EAD; não tem enunciado. Não substitui a fonte oficial da C�
 - Implementado; build, lint e testes limpos; conferido no navegador em 2026-12-07.
 - Totais de Átila Lira (PI, 2026) e a média do Piauí conferidos com script Python independente.
 - Comparação testada só com o Piauí (10 deputados); estados grandes não testados.
-- Sem deploy (ver P-001 em `../open-decisions.md`).
+- Publicado no GitHub Pages: https://enzofrazao.github.io/ads-2-semestre/de-olho-no-deputado/ (conferido em 2026-12-07, incluindo recarregar `/deputado/:id`).
 
 ## Evidências de implementação e teste
 
@@ -56,5 +56,5 @@ Não é entrega do EAD; não tem enunciado. Não substitui a fonte oficial da C�
 ## Relações
 
 - Design: `../changes/2026-12-07-de-olho-no-deputado.md`.
-- Decisões abertas: P-001.
+- Decisões: P-001 (resolvida, GitHub Pages).
 - Uso: slide 6 de `pin-techx-apresentacao/`.

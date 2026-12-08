@@ -4,6 +4,8 @@ Projeto do slide 6 do Pin TechX de React: escolha o estado e o deputado federal 
 cota parlamentar no ano. Mostra o total, o gasto por mês, as categorias, quem mais recebeu, as notas
 recentes e a comparação com a média dos deputados do mesmo estado.
 
+**No ar:** https://enzofrazao.github.io/ads-2-semestre/de-olho-no-deputado/
+
 Dados: [API de Dados Abertos da Câmara](https://dadosabertos.camara.leg.br/swagger/api.html), sem chave
 e sem servidor próprio.
 
@@ -50,4 +52,6 @@ Conferência feita em 07/12/2026: um script Python independente chegou aos mesmo
 - A Câmara publica notas com atraso, então o mês atual vem incompleto.
 - Não há testes de componente nem de ponta a ponta; a interface foi conferida manualmente no
   navegador (desktop e viewport de celular 390 px), não em um celular de verdade.
-- Não está publicado (sem deploy).
+- Publicado no GitHub Pages pelo workflow `.github/workflows/ci-cd.yml` (push na `main`). Como o Pages
+  não tem fallback de SPA, `github-pages-404.html` vira o `404.html` do site e devolve as rotas do app;
+  a primeira resposta dessas rotas tem status 404, embora a página abra certo.
