@@ -111,14 +111,15 @@ Interfaces dinâmicas e reativas/portfolio-react/
 - **Habilidades:** 7 barras que animam de 0 até o nível ao entrar na tela; tags de conceitos.
 - **Projetos:** botões de filtro ("todos" + linguagens/tecnologias presentes em `projetos.js`); grade dos
   6 projetos; clicar no card abre o modal com descrição longa, stack, tag e botão "ver no GitHub".
-  O modal fecha no X, no fundo e com Esc; trava a rolagem do `body` enquanto aberto.
+  O modal fecha no X, no fundo e com Esc; trava a rolagem do `body` enquanto aberto; mantém o Tab
+  dentro dele e devolve o foco ao card ao fechar.
 - **Atividade recente (nova):** os 6 repositórios públicos atualizados por último (sem forks), com nome,
   descrição, linguagem, estrelas e data em pt-BR; cada card abre o repositório.
-- **Experiência:** timeline vertical com as 3 entradas do Figma.
+- **Experiência:** timeline vertical com as 4 entradas do currículo (2 experiências e 2 cursos).
 - **Contato:** título e texto do Figma + formulário. Ao enviar válido, abre o cliente de e-mail com
   `mailto:` (assunto e corpo preenchidos) e mostra mensagem de sucesso; links de LinkedIn, GitHub,
   Instagram e e-mail embaixo.
-- **Rodapé:** "© 2026 Enzo Frazão Vêncio" e "feito com React + Tailwind".
+- **Rodapé:** "© 2026 Enzo Frazão Vencio" e "feito com React + Tailwind".
 
 ## Interfaces e dados afetados
 

@@ -71,7 +71,7 @@ src/
 | `useState` e eventos | Menu mobile (`Navbar.jsx`), filtro e modal (`Projetos.jsx`), formulário (`Contato.jsx`) |
 | Formulário controlado e validação | `Contato.jsx` + `lib/validacao.js` (erro por campo, `preventDefault`) |
 | Lifting state up | `Projetos.jsx` guarda o filtro e o projeto aberto; `FiltroStack`, `ProjectCard` e `Modal` recebem valor e callback |
-| `useEffect` com cleanup | `useInView.js` e `useSecaoAtiva.js` (observers), `Hero.jsx` (`setInterval` do glitch), `Navbar.jsx` (scroll), `Modal.jsx` (Esc), `useRepositorios.js` (`AbortController`) |
+| `useEffect` com cleanup | `useInView.js` e `useSecaoAtiva.js` (observers), `Hero.jsx` (`setInterval` do glitch), `Navbar.jsx` (scroll), `Modal.jsx` (Esc, Tab preso e foco devolvido), `useRepositorios.js` (`AbortController`) |
 | Hooks próprios | `src/hooks/` |
 | Consumo de API com 4 estados | `AtividadeRecente.jsx`: carregando (esqueleto), erro (com "tentar de novo"), vazio e sucesso |
 | Camada de serviço | `services/github.js` trata `response.ok` e o limite de consultas (HTTP 403) |
