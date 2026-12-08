@@ -5,6 +5,7 @@ Oito projetos Vite + React independentes (`entrega1-*` a `entrega8-*`). Rodar nu
 
 `pin-de-olho-no-deputado/` é o projeto do Pin TechX (mesma stack); gate extra: `npm test`.
 `pin-techx-apresentacao/` é material da defesa, não código.
+`portfolio-react/` é o portfólio em React (mesma stack, sem roteador); gate extra: `npm test`.
 
 ## Memória técnica
 

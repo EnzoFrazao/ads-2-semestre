@@ -57,7 +57,7 @@ export default function Projetos() {
             </div>
             <p className="mb-6 leading-relaxed text-fg-dim">{projeto.descricaoLonga}</p>
             <h3 className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">stack</h3>
-            <ul className="mb-8 flex flex-wrap gap-1.5">
+            <ul className="mb-6 flex flex-wrap gap-1.5">
               {projeto.stack.map((tecnologia) => (
                 <li key={tecnologia} className="rounded-sm bg-borda px-2 py-0.5 font-mono text-xs text-fg">
                   {tecnologia}
@@ -65,18 +65,20 @@ export default function Projetos() {
               ))}
             </ul>
             {projeto.fechado && (
-              <p className="mb-6 font-mono text-xs text-muted">
+              <p className="font-mono text-xs text-muted">
                 Código fechado: projeto de empresa ou cliente, sem repositório público.
               </p>
             )}
-            <div className="flex flex-wrap gap-3">
-              {projeto.link && <Button href={projeto.link}>ver no GitHub ↗</Button>}
-              {projeto.demo && (
-                <Button variante="contorno" href={projeto.demo}>
-                  ver no ar ↗
-                </Button>
-              )}
-            </div>
+            {(projeto.link || projeto.demo) && (
+              <div className="flex flex-wrap gap-3">
+                {projeto.link && <Button href={projeto.link}>ver no GitHub ↗</Button>}
+                {projeto.demo && (
+                  <Button variante="contorno" href={projeto.demo}>
+                    ver no ar ↗
+                  </Button>
+                )}
+              </div>
+            )}
           </>
         )}
       </Modal>

@@ -31,6 +31,7 @@ projeto, desafio e reflexão respondida no `README.md`. Todas vencem em 2026-12-
 | 5 | Mínimo 3 rotas; NavBar responsiva com `NavLink`; `Outlet`; rota `/item/:id` com `useParams` |
 | 6 | API pública com estados carregando, erro, sucesso e vazio (404) com botão "Limpar" |
 | 7 | Estrutura `components`, `pages`, `services`, `contexts`, `hooks`; Router com Layout; 3 páginas; serviço de API; `ThemeContext` salvo no `localStorage` |
+| Portfólio | Página única do portfólio do Figma em React, só com conteúdo do semestre; filtro, modal, API do GitHub com 4 estados e formulário validado; publicada no GitHub Pages ([design](../changes/2026-12-07-portfolio-react.md)) |
 | 8 | Build de produção limpo; deploy na Vercel/Netlify com SPA fallback; README com prints (desktop e mobile), tecnologias, como rodar e link do deploy; link do deploy na entrega |
 
 ## Invariantes e regras de negócio
@@ -43,12 +44,14 @@ projeto, desafio e reflexão respondida no `README.md`. Todas vencem em 2026-12-
 
 - Entregas 1 a 8: código escrito, `build` e `lint` limpos, comportamento conferido manualmente.
 - Entrega 8: publicada na Netlify em https://pokedex-ads-interfaces.netlify.app (2026-12-01).
+- Portfólio (`portfolio-react/`): implementado em 2026-12-08; `npm test`, `build` e `lint` limpos. Publicação
+  em https://enzofrazao.github.io/ads-2-semestre/portfolio/ depende do merge na `main`.
 - O envio dos links no EAD é feito pelo aluno/assistente fora do repositório; este documento não
   registra o status de envio.
 
 ## Evidências de implementação e teste
 
-- Implementação: `entrega1-react-componentes/` até `entrega8-projeto-final-deploy/`.
+- Implementação: `entrega1-react-componentes/` até `entrega8-projeto-final-deploy/` e `portfolio-react/`.
 - Reproduzível: `npm install && npm run build && npm run lint` dentro de cada pasta.
 
 ## Relações

@@ -7,6 +7,7 @@ on:
       - "atividade-ci-cd/**"
       - "pizza-hut/**"
       - "Desenvolvimento para Web/pin-cardapio-carrinho/**"
+      - "Interfaces dinâmicas e reativas/portfolio-react/**"
       - "Interfaces dinâmicas e reativas/pin-de-olho-no-deputado/**"
       - ".github/workflows/ci-cd.yml"
   workflow_dispatch:
@@ -47,6 +48,17 @@ jobs:
           mkdir -p ../../atividade-ci-cd/dist/oxycantina
           cp index.html style.css dados.js logica.js app.js ../../atividade-ci-cd/dist/oxycantina/
           cp -r fotos ../../atividade-ci-cd/dist/oxycantina/fotos
+      # Portfólio em React (Interfaces dinâmicas e reativas) é publicado na subpasta /portfolio/.
+      - name: Testes, lint e build do portfólio React
+        working-directory: Interfaces dinâmicas e reativas/portfolio-react
+        run: |
+          npm ci
+          npm test
+          npm run lint
+          npm run build -- --base=/ads-2-semestre/portfolio/
+      - name: Junta o portfólio ao site
+        working-directory: .
+        run: cp -r "Interfaces dinâmicas e reativas/portfolio-react/dist" atividade-ci-cd/dist/portfolio
       # De olho no deputado (React, Pin TechX) é publicado na subpasta /de-olho-no-deputado/.
       # O 404.html da raiz devolve as rotas do app para ele (o Pages não conhece rotas de SPA).
       - name: Testes, lint e build do De olho no deputado

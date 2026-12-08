@@ -1,6 +1,6 @@
 ---
 id: CHG-20261207-portfolio-react
-status: approved
+status: implemented
 date: 2026-12-07
 affected_capabilities: core
 ---
@@ -125,8 +125,10 @@ Interfaces dinâmicas e reativas/portfolio-react/
 - `GET https://api.github.com/users/EnzoFrazao/repos?sort=pushed&per_page=12` (pública, sem token).
   O serviço descarta forks, fica com 6 e devolve `{ id, nome, descricao, linguagem, estrelas,
   atualizadoEm, url }`.
-- `data/projetos.js`: `{ id, nome, tag, descricao, descricaoLonga, stack[], cor, icone, link }`.
-  O conteúdo vem do Figma; `descricaoLonga` é nova e escrita a partir das descrições existentes.
+- `data/projetos.js`: `{ id, nome, tag, descricao, descricaoLonga, stack[], cor, icone, link, demo, fechado }`.
+  O conteúdo segue o currículo e o README do perfil do GitHub (decisão do aluno em 2026-12-08: os
+  dados do Figma estavam desatualizados e 3 links davam 404). Projeto sem repositório público tem
+  `link: null` e `fechado: true`.
 - Validação (`lib/validacao.js`): nome obrigatório; e-mail com formato `algo@algo.algo`; mensagem com
   pelo menos 10 caracteres. Devolve um objeto `{ campo: mensagem }`.
 
