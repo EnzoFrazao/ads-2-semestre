@@ -20,7 +20,7 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 | `entrega8-projeto-final-deploy` | 8 (Sem. 15/16) | Projeto final completo, pronto para deploy |
 | `portfolio-react` | Portfólio | Página única do portfólio do Figma, sem roteador |
 
-`pin-techx-apresentacao/` guarda o material da defesa (fala, perguntas, PDF e Word); não é código.
+O material da defesa do PIN (slides e Word) fica fora do repositório.
 
 ## Stack e entrypoints
 
