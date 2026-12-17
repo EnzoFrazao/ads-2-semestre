@@ -16,32 +16,17 @@ O projeto do slide 6 é o **portfólio em React** (`portfolio-react/`), com perg
 No pin de Web o jurado adiantou esses temas. Se ele perguntar uma coisa de cada vez, responda só com o
 parágrafo correspondente.
 
-> **Design system** é o conjunto de decisões visuais e peças reutilizáveis que mantém um produto
-> consistente: cores, tipografia, botões, alertas e as regras de uso. No Entregável 2 montei uma base dele
-> com React e Tailwind: `Button`, `Alert`, `Badge`, `Card` e `Input`, cada um com variações escolhidas por
-> props, como `variant="danger"` ou `size="lg"`.
+> **Design system**, que é o conjunto de decisões visuais e peças que se repetem: cores, botões, alertas. No Entregável 2 eu montei uma base, com `Button`, `Alert`, `Badge`, `Card` e `Input`, cada um com variações por props, como `size="lg"`.
 >
-> Isso é a **componentização**: dividir a tela em peças escritas uma vez e usadas em vários lugares. Em
-> React, o componente é uma função que recebe props e devolve JSX. As cores de cada variação ficam num
-> objeto dentro do componente, com o nome inteiro das classes, porque o Tailwind só gera as classes que
-> encontra escritas no código.
+> Isso é a **componentização**, que é montar uma peça uma vez e usar várias. As cores de cada variação ficam num objeto, com o nome inteiro das classes, porque o Tailwind só gera as classes que encontra escritas.
 >
-> E isso **acelera o desenvolvimento**: uma tela nova é montada com peças prontas, e mudar a cor do botão
-> principal é mudar uma linha, que vale para todos os botões.
+> E isso **acelera**. Uma tela nova sai com peças prontas, e mudar a cor do botão principal é mudar uma linha.
 >
-> **Breakpoint** é a largura de tela em que o layout muda. Usei os do Tailwind, que são *mobile first*: a
-> classe sem prefixo vale para o celular, e `sm:` (640 px), `md:` (768 px) e `lg:` (1024 px) valem dali
-> para cima. Por exemplo, uma grade com `grid-cols-2 sm:grid-cols-3 lg:grid-cols-4`, e o menu que vira
-> botão no celular com `md:hidden`.
+> Já o **breakpoint** é a largura em que o layout muda. Usei os do Tailwind, que começam pelo celular, o *mobile first*. Sem prefixo vale para o celular, e `sm:`, `md:` e `lg:` valem dali para cima.
 >
-> Na **arquitetura**, não apliquei a Clean Architecture completa; apliquei a ideia principal dela, separar
-> responsabilidades: `pages` são as telas, `components` são as peças visuais, `services` faz as chamadas à
-> API e `contexts` e `hooks` guardam o estado compartilhado. Assim a tela não sabe como o dado é buscado.
+> Na **arquitetura**, eu não apliquei a Clean Architecture completa. Apliquei a ideia principal, que é separar responsabilidades. `pages` são as telas, `components` são as peças, `services` chama a API, e `contexts` e `hooks` guardam o state.
 >
-> Por fim, **usei IA**, o Claude Code, que escreveu boa parte do código. Passei o contexto e os
-> parâmetros: [o enunciado de cada entregável, as regras do projeto num arquivo de instruções
-> (`AGENTS.md`) e o que eu queria em cada tela]. Depois revisei o resultado, rodei o build e o lint e pedi
-> ajustes, como [um ajuste real que você pediu].
+> E, por fim, eu **usei IA**, o Claude Code, que escreveu boa parte do código. Mas eu não solto tudo na mão dela. Passei [o contexto e as regras que você deu], revisei, rodei o build e o lint, e pedi ajustes, como [um ajuste real que você pediu].
 
 > **Antes da defesa, confira o último parágrafo.** Os colchetes são o que eu não sei de você. O histórico
 > do Git mostra as 8 entregas entrando num único commit em 01/12, então a banca pode perguntar. Fale a
