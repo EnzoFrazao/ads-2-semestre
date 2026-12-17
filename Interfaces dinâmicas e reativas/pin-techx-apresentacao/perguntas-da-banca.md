@@ -18,11 +18,11 @@ parágrafo correspondente.
 
 > **Design system**, que é o conjunto de decisões visuais e peças que se repetem: cores, botões, alertas. No Entregável 2 eu montei uma base, com `Button`, `Alert`, `Badge`, `Card` e `Input`, cada um com variações por props, como `size="lg"`.
 >
-> Isso é a **componentização**, que é montar uma peça uma vez e usar várias. As cores de cada variação ficam num objeto, com o nome inteiro das classes, porque o Tailwind só gera as classes que encontra escritas.
+> Isso é a **componentização**, que é montar uma peça uma vez e usar várias. As variações ficam num objeto dentro do componente.
 >
 > E isso **acelera**. Uma tela nova sai com peças prontas, e mudar a cor do botão principal é mudar uma linha.
 >
-> Já o **breakpoint** é a largura em que o layout muda. Usei os do Tailwind, que começam pelo celular, o *mobile first*. Sem prefixo vale para o celular, e `sm:`, `md:` e `lg:` valem dali para cima.
+> Já o **breakpoint** é a largura de tela em que o layout muda. Eu começo pelo celular, o *mobile first*, e uso *media queries* para ajustar nas telas maiores.
 >
 > Na **arquitetura**, eu não apliquei a Clean Architecture completa. Apliquei a ideia principal, que é separar responsabilidades. `pages` são as telas, `components` são as peças, `services` chama a API, e `contexts` e `hooks` guardam o state.
 >
@@ -38,16 +38,13 @@ parágrafo correspondente.
 |---|---|
 | Design system | `entrega2-design-system-tailwind/src/components/`: `Button`, `Alert`, `Badge`, `Card`, `Input` |
 | Variações por props | `entrega2/.../Button.jsx`: objetos `variantes` (primary, secondary, danger) e `tamanhos` (sm, md, lg) |
-| Classes inteiras | `entrega2/.../Alert.jsx`: objeto `estilos` com nomes completos (comentário explica o porquê) |
-| Breakpoints | `entrega8/src/components/Header.jsx` (`md:hidden`, `md:flex`); grades em `pages/Pokemons.jsx` |
 | Arquitetura | `entrega8/src/`: `pages`, `components`, `services/api.js`, `contexts`, `hooks` |
 | Lifting state up | `entrega4-gerenciador-tarefas/src/App.jsx`: o estado das tarefas vive no pai |
 | Efeito com limpeza | `entrega4/.../Cronometro.jsx`: `setInterval` e `clearInterval` no retorno |
 
 ### Continuações prováveis
 
-- **Por que não `` `bg-${cor}-600` ``?** O Tailwind lê o código como texto e só gera classes escritas por inteiro. A classe montada com variável não existe no CSS final. (A dica do Entregável 2 sugere isso, mas a Aula 2 avisa que não funciona.)
-- **O que falta no design system?** Tokens próprios de cor e espaçamento no `tailwind.config.js`, documentação dos componentes e um catálogo, como o Storybook.
+- **O que falta no design system?** Tokens próprios de cor e espaçamento, documentação dos componentes e um catálogo, como o Storybook.
 - **Clean Architecture de verdade?** Camadas (entidades, casos de uso, adaptadores, infraestrutura), com dependência apontando para dentro. Para um front-end pequeno, seria demais.
 - **Como você pedia à IA?** Contexto, objetivo, regras e restrições, revisão do resultado e novo pedido.
 - **O que é seu?** As decisões (o que cada tela faz, as regras) e o que você consegue explicar no código. Não diga que escreveu tudo à mão.
@@ -75,11 +72,7 @@ altera.
 **5. O que é estado?** ⭐
 A memória do componente: um valor que, quando muda, faz o React desenhar a tela de novo.
 
-**6. O que é o Tailwind?** ⭐
-Um framework de CSS com classes utilitárias prontas, como `p-4` (espaço interno) e `text-xl` (tamanho do
-texto). Você estiliza direto no JSX, sem escrever um arquivo CSS para cada coisa.
-
-**7. O que é o Vite?** ⭐
+**6. O que é o Vite?** ⭐
 A ferramenta que cria e roda o projeto: servidor de desenvolvimento rápido e o `npm run build`, que gera
 os arquivos finais em `dist`.
 
@@ -87,98 +80,93 @@ os arquivos finais em `dist`.
 
 ## 🟡 Intermediário
 
-**8. Diferença entre props e estado?** ⭐
+**7. Diferença entre props e estado?** ⭐
 Props vêm de fora e são só leitura. Estado é interno e muda com o tempo. Um valor que o pai controla é
 prop; um que o próprio componente controla é estado.
 
-**9. O que é o Virtual DOM?** ⭐
+**8. O que é o Virtual DOM?** ⭐
 Uma cópia leve da página que o React mantém na memória. Quando o estado muda, ele compara a versão nova
 com a anterior (reconciliação) e altera no navegador só o que mudou.
 
-**10. Declarativo × imperativo?** ⭐
+**9. Declarativo × imperativo?** ⭐
 Imperativo é dizer cada passo: pegue o elemento, mude o texto. Declarativo é dizer o resultado: para esse
 estado, a tela é assim. O React é declarativo.
 
-**11. Por que `onClick={salvar}` e não `onClick={salvar()}`?** ⭐
+**10. Por que `onClick={salvar}` e não `onClick={salvar()}`?** ⭐
 Com parênteses, a função roda na hora em que a tela é desenhada. Sem, você entrega a função para o React
 chamar no clique. Para passar argumento: `onClick={() => remover(id)}`.
 
-**12. O que é um formulário controlado?** ⭐
+**11. O que é um formulário controlado?** ⭐
 O campo mostra o valor do estado (`value`) e cada tecla atualiza o estado (`onChange`). O React vira a
 fonte única da verdade. No envio, `e.preventDefault()` impede a página de recarregar.
 
-**13. Por que a lista precisa de `key`?** ⭐
+**12. Por que a lista precisa de `key`?** ⭐
 Para o React saber qual item é qual entre uma renderização e outra. Use um id estável, não a posição: com
 o índice, remover um item pode trocar os dados de lugar.
 
-**14. Por que não alterar o estado direto (`lista.push`)?** ⭐
+**13. Por que não alterar o estado direto (`lista.push`)?** ⭐
 Porque o React compara a referência: se é o mesmo array, ele acha que nada mudou e não redesenha. Crie um
 novo: `[...lista, novo]` para adicionar, `filter` para remover, `map` para editar.
 
-**15. O que é `useEffect`?** ⭐
+**14. O que é `useEffect`?** ⭐
 Um gancho para efeitos colaterais, coisas fora do desenho da tela: buscar dados, timer, mudar o título da
 aba. Roda depois que a tela aparece.
 
-**16. Para que serve o array de dependências?** ⭐
+**15. Para que serve o array de dependências?** ⭐
 Diz quando o efeito roda de novo. `[]`: só ao aparecer. `[id]`: sempre que `id` mudar. Sem o array: a
 cada renderização.
 
-**17. O que é lifting state up?** ⭐
+**16. O que é lifting state up?** ⭐
 Subir o estado para o pai comum de dois componentes que precisam dele. O dado desce por props e as
 mudanças sobem por funções passadas em props.
 
-**18. O que é uma SPA?** ⭐
+**17. O que é uma SPA?** ⭐
 *Single Page Application*: o navegador carrega uma página só, e o JavaScript troca o conteúdo conforme o
 endereço, sem recarregar. O React Router faz essa troca.
 
-**19. Mobile first no Tailwind?** ⭐
-A classe sem prefixo vale para todas as telas, começando pelo celular. `md:` e `lg:` mudam o layout dali
-para cima.
+**18. O que é mobile first?** ⭐
+Começar o layout pelo celular e ir adaptando para telas maiores, nos breakpoints, com *media queries*.
 
 ---
 
 ## 🔴 Técnico e específico
 
-**20. O que é a função de limpeza (cleanup) do `useEffect`?** ⭐
+**19. O que é a função de limpeza (cleanup) do `useEffect`?** ⭐
 A função que o efeito devolve. Roda quando o componente sai da tela ou antes de o efeito rodar de novo.
 Serve para parar um timer (`clearInterval`) ou cancelar uma requisição (`AbortController`).
 
-**21. Por que conferir `response.ok` no `fetch`?** ⭐
+**20. Por que conferir `response.ok` no `fetch`?** ⭐
 O `fetch` só falha em erro de rede. Um 404 ou 500 chega como resposta normal; o `ok` diz se o status
 está entre 200 e 299.
 
-**22. Quais estados de tela uma busca à API precisa tratar?** ⭐
+**21. Quais estados de tela uma busca à API precisa tratar?** ⭐
 Carregando, erro, vazio e sucesso. Sem isso, o usuário vê uma tela em branco e não sabe o que aconteceu.
 
-**23. O que é a Context API?** ⭐
+**22. O que é a Context API?** ⭐
 Um jeito de compartilhar um valor (tema, usuário, favoritos) com muitos componentes sem passar por props
 em cada nível. Resolve o *prop drilling*.
 
-**24. O que é prop drilling?**
+**23. O que é prop drilling?**
 Passar uma prop por vários componentes que não usam o valor só para ela chegar lá embaixo. Context ou um
 gerenciador de estado evitam isso.
 
-**25. Por que a SPA dá 404 ao recarregar uma rota no servidor?** ⭐
+**24. Por que a SPA dá 404 ao recarregar uma rota no servidor?** ⭐
 O servidor procura um arquivo `/item/5`, que não existe. A solução é o *fallback*: mandar toda rota para
 o `index.html` (na Netlify, `/* /index.html 200` no `_redirects`), e o React Router resolve.
 
-**26. Por que `` className={`bg-${cor}-500`} `` não funciona no Tailwind?**
-O Tailwind gera o CSS lendo o código como texto. Uma classe montada em tempo de execução não aparece
-inteira, então não é gerada. Use um objeto com os nomes completos.
-
-**27. Componente com e sem estado?**
+**25. Componente com e sem estado?**
 Sem estado só recebe props e desenha, como um card. Com estado guarda algo que muda, como um campo de
 busca. Bom padrão: poucos com estado, muitos sem.
 
-**28. Webpack × Vite?**
+**26. Webpack × Vite?**
 Os dois empacotam o código para o navegador. O curso do Coursera cita o Webpack; os projetos usam Vite,
 que é mais rápido no desenvolvimento porque serve os módulos sem empacotar tudo antes.
 
-**29. O que é um hook?**
+**27. O que é um hook?**
 Uma função que começa com `use` e dá recursos do React a um componente de função: `useState`,
 `useEffect`, `useContext`. Só pode ser chamada no topo do componente, nunca dentro de `if` ou laço.
 
-**30. `&&` na renderização: qual é a pegadinha?**
+**28. `&&` na renderização: qual é a pegadinha?**
 `{lista.length && <Lista />}` mostra um `0` na tela quando a lista está vazia. Use
 `lista.length > 0 && …` ou um ternário.
 
@@ -186,40 +174,40 @@ Uma função que começa com `use` e dá recursos do React a um componente de fu
 
 ## Perguntas sobre o projeto (portfólio) e o processo
 
-**31. Que problema o seu projeto resolve?**
+**29. Que problema o seu projeto resolve?**
 ⭐ Reúne meus projetos e experiências num só lugar, inclusive os de código fechado, que não aparecem no GitHub.
 
-**32. Onde estão componentes, estado e efeitos nele?**
+**30. Onde estão componentes, estado e efeitos nele?**
 ⭐ Componentes: uma seção por arquivo (`Hero`, `Projetos`, `Contato`…) e peças como `ProjectCard` e `Modal`. Estado: o filtro e o projeto aberto (`Projetos.jsx`), o menu do celular e o formulário. Efeitos: o hook `useRepositorios` busca os repositórios e cancela a busca com `AbortController`.
 
-**33. De onde vêm os dados?**
+**31. De onde vêm os dados?**
 O conteúdo fixo fica em `src/data/`; a atividade recente vem da API pública do GitHub, sem chave. Só `services/github.js` conhece a URL.
 
-**34. Como funciona o filtro de projetos?**
+**32. Como funciona o filtro de projetos?**
 `Projetos.jsx` guarda a tecnologia escolhida no estado e mostra só os projetos que a usam. O botão e os cards recebem valor e função por props: é o *lifting state up*.
 
-**35. Por que não usou React Router?**
+**33. Por que não usou React Router?**
 O portfólio é uma página única de rolagem, como no protótipo. O detalhe do projeto abre num modal. Rotas eu pratiquei nas entregas da disciplina.
 
-**36. Como o formulário de contato funciona?**
+**34. Como o formulário de contato funciona?**
 É controlado: cada campo mostra o estado. No envio, `preventDefault`, validação campo a campo (`lib/validacao.js`) e, se estiver tudo certo, abre o programa de e-mail (`mailto:`). Não há backend.
 
-**37. E se a API do GitHub recusar os pedidos?**
+**35. E se a API do GitHub recusar os pedidos?**
 Sem chave, são 60 consultas por hora por visitante. Se passar, a seção mostra o erro com botão de tentar de novo e o resto da página segue funcionando. Não uso token porque ele ficaria visível no código publicado.
 
-**38. Como você testou?**
+**36. Como você testou?**
 ⭐ Responda a verdade: 14 testes automáticos das funções puras (`npm test`, com `node:test`): validação, filtro, dados dos projetos e resposta da API. Mais lint, build e conferência manual no navegador. Os componentes não têm teste automático.
 
-**39. Como o projeto vai ao ar?**
+**37. Como o projeto vai ao ar?**
 ⭐ No GitHub Pages, pelo GitHub Actions: a cada push na `main`, o CI roda testes, lint e build e publica em `/ads-2-semestre/portfolio/`. O QR do último slide abre o site.
 
-**40. O que acontece no teclado quando o modal abre?**
+**38. O que acontece no teclado quando o modal abre?**
 O foco fica preso dentro dele, Esc fecha e o foco volta para o botão que abriu. Tudo num `useEffect` com limpeza.
 
-**41. Você usou inteligência artificial?**
+**39. Você usou inteligência artificial?**
 Responda a verdade, com o último parágrafo da fala única. O portfólio partiu do seu protótipo no Figma e foi escrito com apoio de IA. Antes da defesa, abra `Projetos.jsx`, `hooks/useRepositorios.js` e `services/github.js` e saiba explicar um componente, um estado e um efeito.
 
-**42. O que o curso do Coursera cobrou e você não praticou nas entregas?**
+**40. O que o curso do Coursera cobrou e você não praticou nas entregas?**
 Áudio e vídeo em componentes. Imagem importada como arquivo eu usei no portfólio (o logo). A calculadora do curso foi feita no laboratório do Coursera e não está no repositório.
 
 ---
