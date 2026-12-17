@@ -21,8 +21,7 @@
 - Pequenos ajustes de comportamento: página fora do intervalo na listagem (E8), título da aba por
   página, números no formato pt-BR.
 
-## 2026-12-07 — projeto do Pin TechX
+## 2026-12-17 — Pin TechX passa a apresentar o portfólio
 
-- Criado `pin-de-olho-no-deputado/` (cota parlamentar, API da Câmara) para o slide 6 da defesa.
-- Primeira proposta (previsão de calor) descartada pelo aluno antes de entrar no Git.
-- Publicado no GitHub Pages (https://enzofrazao.github.io/ads-2-semestre/de-olho-no-deputado/); QR no slide final.
+- O slide 6, a fala e as perguntas passaram a ser sobre `portfolio-react/`.
+- O De olho no deputado (projeto anterior do Pin) foi removido do repositório e do GitHub Pages, a pedido do aluno.

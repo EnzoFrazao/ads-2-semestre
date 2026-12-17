@@ -3,8 +3,7 @@
 Oito projetos Vite + React independentes (`entrega1-*` a `entrega8-*`). Rodar numa pasta:
 `npm install && npm run dev`. Gates: `npm run build` e `npm run lint`.
 
-`pin-de-olho-no-deputado/` é o projeto do Pin TechX (mesma stack); gate extra: `npm test`.
-`pin-techx-apresentacao/` é material da defesa, não código.
+`pin-techx-apresentacao/` é material da defesa, não código; o projeto apresentado é o portfólio.
 `portfolio-react/` é o portfólio em React (mesma stack, sem roteador); gate extra: `npm test`.
 
 ## Memória técnica

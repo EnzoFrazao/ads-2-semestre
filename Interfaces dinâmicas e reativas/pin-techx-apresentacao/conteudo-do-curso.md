@@ -46,7 +46,7 @@ do AVA.
 | `useEffect`, dependências e cleanup | Entregáveis 4 e 6 ⭐ | — (não está no React Basics) | `entrega4/src/components/Cronometro.jsx`; `entrega8/src/pages/Pokemons.jsx` (`AbortController`) | **S** + **P** |
 | React Router: `Routes`, `NavLink`, `Outlet`, `useParams`; SPA × multipágina | Entregável 5 ⭐ | M3 "Navegação", "A barra de navegação" | `entrega5/`; `entrega8/src/App.jsx` | **S** + **P** |
 | Consumo de API: `fetch`, `async/await`, `response.ok`, 4 estados | Entregável 6 ⭐ | — (fora do React Basics) | `entrega8/src/services/api.js`, `components/Estados.jsx` | **S** + **P** |
-| Arquitetura `pages` / `components` / `services` / `contexts` / `hooks` | Entregável 7 ⭐ ("arquitetura limpa") | M1 objetivo "organizar projetos escaláveis" | `entrega8/src/` | **P** (`pin-de-olho-no-deputado/src/`) |
+| Arquitetura `pages` / `components` / `services` / `contexts` / `hooks` | Entregável 7 ⭐ ("arquitetura limpa") | M1 objetivo "organizar projetos escaláveis" | `entrega8/src/` | **P** (`portfolio-react/src/`: `components`, `services`, `hooks`) |
 | Context API (tema) e `localStorage` | Entregável 7 desafio ⭐ | — | `ThemeProvider.jsx`, `FavoritesProvider.jsx` | **P** |
 | Build, deploy e SPA fallback | Entregável 8 ⭐; mentoria DevOps (CI/CD) | — | `public/_redirects`, `vercel.json`, Netlify | **P** |
 | README com prints e reflexão | Entregável 8 ⭐ | — | `entrega8/README.md` | **P** |

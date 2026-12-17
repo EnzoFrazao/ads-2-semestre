@@ -1,7 +1,7 @@
 # Memória técnica · Interfaces dinâmicas e reativas
 
-Contrato e estado das 8 entregas de React da disciplina (Semanas 08 a 15/16) e do projeto do Pin
-TechX (`pin-de-olho-no-deputado/`).
+Contrato e estado das 8 entregas de React da disciplina (Semanas 08 a 15/16) e do portfólio em React,
+projeto apresentado no Pin TechX.
 
 ## Ordem de leitura
 
@@ -16,7 +16,6 @@ TechX (`pin-de-olho-no-deputado/`).
 | Documento | Autoridade |
 |---|---|
 | `capabilities/core.md` | Contrato (enunciados do EAD) e estado de entrega |
-| `capabilities/de-olho-no-deputado.md` | Projeto do slide 6 do Pin TechX |
 | `changes/` | Designs datados; a capability prevalece depois de consolidados |
 | `system.md` | Arquitetura realmente implementada |
 | `testing.md` | Estratégia e mapa de evidências |
@@ -28,8 +27,6 @@ TechX (`pin-de-olho-no-deputado/`).
 | Tema | Ler |
 |---|---|
 | Requisitos de uma entrega | `capabilities/core.md` |
-| Projeto do Pin (cota parlamentar) | `capabilities/de-olho-no-deputado.md` |
-| Stack, pastas, deploy | `system.md` |
 | Como verificar | `testing.md` |
 
 ## Manutenção

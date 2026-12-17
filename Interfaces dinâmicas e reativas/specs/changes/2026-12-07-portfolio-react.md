@@ -158,7 +158,7 @@ Interfaces dinâmicas e reativas/portfolio-react/
   na navbar e os estados da API (sucesso; erro com a rede bloqueada no DevTools).
 - Depois do deploy: a URL do Pages carrega e a seção de atividade traz os repositórios.
 - Funções puras de `lib/` e o mapeamento de `services/github.js` têm testes com `node --test` (sem
-  dependência nova, mesmo padrão do `pin-de-olho-no-deputado`); componentes não têm teste automatizado.
+  dependência nova); componentes não têm teste automatizado.
 
 ## Critérios de aceite
 

@@ -7,7 +7,7 @@ não aprofundou.
 Os níveis: 🟢 básico · 🟡 intermediário · 🔴 técnico e específico. ⭐ = cobrado num enunciado do AVA.
 
 Os exemplos de código da fala única estão nas **entregas da disciplina** (`entrega1-*` a `entrega8-*`).
-O projeto do slide 6 é o **De olho no deputado** (`pin-de-olho-no-deputado/`), com perguntas próprias no fim.
+O projeto do slide 6 é o **portfólio em React** (`portfolio-react/`), com perguntas próprias no fim.
 
 ---
 
@@ -199,61 +199,43 @@ Uma função que começa com `use` e dá recursos do React a um componente de fu
 
 ---
 
-## Perguntas sobre o projeto (De olho no deputado) e o processo
+## Perguntas sobre o projeto (portfólio) e o processo
 
-**31. Que problema o seu projeto resolve?** ⭐
-Cada deputado federal tem uma cota para gastos do mandato, e as notas são públicas, mas difíceis de ler.
-O app mostra, por deputado, quanto ele gastou no ano, mês a mês, em quê, com quem, e compara com a média
-do estado.
+**31. Que problema o seu projeto resolve?**
+⭐ Reúne meus projetos e experiências num só lugar, inclusive os de código fechado, que não aparecem no GitHub.
 
-**32. Onde estão componentes, estado e efeitos nele?** ⭐
-Componentes: `CardDeputado`, `GraficoMensal`, `ListaCategorias`, `ComparacaoEstado`, `Cartao`. Estado: os
-filtros (estado, nome e partido, guardados na URL) e os deputados acompanhados (Context). Efeitos: o hook
-`useCarregar` busca a lista e as despesas e cancela a busca antiga com `AbortController`.
+**32. Onde estão componentes, estado e efeitos nele?**
+⭐ Componentes: uma seção por arquivo (`Hero`, `Projetos`, `Contato`…) e peças como `ProjectCard` e `Modal`. Estado: o filtro e o projeto aberto (`Projetos.jsx`), o menu do celular e o formulário. Efeitos: o hook `useRepositorios` busca os repositórios e cancela a busca com `AbortController`.
 
 **33. De onde vêm os dados?**
-Da API de Dados Abertos da Câmara, gratuita e sem chave. Só `services/camara.js` conhece as URLs; as
-páginas chamam funções como `listarDeputados` e `listarDespesas`.
+O conteúdo fixo fica em `src/data/`; a atividade recente vem da API pública do GitHub, sem chave. Só `services/github.js` conhece a URL.
 
-**34. Como você calcula o total?**
-Uma função pura, `resumirDespesas`, soma valor do documento menos a glosa. Passagem com valor negativo é
-crédito de bilhete e desconta. Conferi o resultado com um script Python separado e os números bateram.
+**34. Como funciona o filtro de projetos?**
+`Projetos.jsx` guarda a tecnologia escolhida no estado e mostra só os projetos que a usam. O botão e os cards recebem valor e função por props: é o *lifting state up*.
 
-**35. Por que os filtros ficam na URL?**
-Com `useSearchParams`, o estado do filtro vira parte do endereço: dá para voltar, recarregar e mandar o
-link já filtrado. A busca ignora acentos.
+**35. Por que não usou React Router?**
+O portfólio é uma página única de rolagem, como no protótipo. O detalhe do projeto abre num modal. Rotas eu pratiquei nas entregas da disciplina.
 
-**36. O que acontece se a pessoa troca de ano antes de carregar?**
-A limpeza do `useEffect` chama `abort()`, então a resposta antiga é descartada. O "carregando" é derivado:
-está carregando enquanto o resultado guardado for de outra chave.
+**36. Como o formulário de contato funciona?**
+É controlado: cada campo mostra o estado. No envio, `preventDefault`, validação campo a campo (`lib/validacao.js`) e, se estiver tudo certo, abre o programa de e-mail (`mailto:`). Não há backend.
 
-**37. E se a API recusar os pedidos?**
-Para comparar com o estado, busco as despesas de todos os deputados, e a Câmara limita pedidos seguidos
-(erro 429). Por isso há uma fila com no máximo 3 pedidos ao mesmo tempo e nova tentativa com espera
-crescente.
+**37. E se a API do GitHub recusar os pedidos?**
+Sem chave, são 60 consultas por hora por visitante. Se passar, a seção mostra o erro com botão de tentar de novo e o resto da página segue funcionando. Não uso token porque ele ficaria visível no código publicado.
 
-**38. Como você testou?** ⭐
-Responda a verdade: 6 testes automáticos das somas (`npm test`, com `node:test`), lint e build, e
-conferência manual no navegador com 390 e 1280 px. Os componentes não têm teste automático, e não testei
-num celular de verdade. A comparação foi testada com o Piauí; estados grandes não.
+**38. Como você testou?**
+⭐ Responda a verdade: 14 testes automáticos das funções puras (`npm test`, com `node:test`): validação, filtro, dados dos projetos e resposta da API. Mais lint, build e conferência manual no navegador. Os componentes não têm teste automático.
 
-**39. Como o projeto vai ao ar?** ⭐
-No GitHub Pages, pelo GitHub Actions: a cada push na `main`, o CI roda testes, lint e build e publica em
-`/ads-2-semestre/de-olho-no-deputado/`. O Pages não conhece rotas de SPA, então um `404.html` devolve o
-endereço para o app, que restaura a rota. O QR do último slide abre o app.
+**39. Como o projeto vai ao ar?**
+⭐ No GitHub Pages, pelo GitHub Actions: a cada push na `main`, o CI roda testes, lint e build e publica em `/ads-2-semestre/portfolio/`. O QR do último slide abre o site.
 
-**40. Gastar acima da média é errado?**
-Não necessariamente: quem mora longe de Brasília gasta mais com passagem. O app mostra o dado; a página
-Sobre explica os limites.
+**40. O que acontece no teclado quando o modal abre?**
+O foco fica preso dentro dele, Esc fecha e o foco volta para o botão que abriu. Tudo num `useEffect` com limpeza.
 
 **41. Você usou inteligência artificial?**
-Responda a verdade, com o último parágrafo da fala única. O De olho no deputado também foi escrito com o
-Claude Code: você escolheu o tema entre opções propostas pela IA. Antes da defesa, abra `Deputado.jsx`,
-`hooks/useCarregar.js` e `lib/despesas.js` e saiba explicar um componente, um estado e um efeito.
+Responda a verdade, com o último parágrafo da fala única. O portfólio partiu do seu protótipo no Figma e foi escrito com apoio de IA. Antes da defesa, abra `Projetos.jsx`, `hooks/useRepositorios.js` e `services/github.js` e saiba explicar um componente, um estado e um efeito.
 
 **42. O que o curso do Coursera cobrou e você não praticou nas entregas?**
-Áudio e vídeo em componentes e imagens importadas como arquivo. A calculadora do curso foi feita no
-laboratório do Coursera e não está no repositório.
+Áudio e vídeo em componentes. Imagem importada como arquivo eu usei no portfólio (o logo). A calculadora do curso foi feita no laboratório do Coursera e não está no repositório.
 
 ---
 

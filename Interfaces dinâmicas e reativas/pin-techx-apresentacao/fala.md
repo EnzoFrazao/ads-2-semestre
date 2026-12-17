@@ -49,24 +49,19 @@ serve**; o projeto entra só no slide 6.
 > avisa de um erro 404, e a tela trata quatro situações: carregando, erro, vazio e sucesso. Com o
 > **React Router**, cada endereço mostra uma página sem recarregar o site: isso é uma SPA.
 
-## Slide 6 · De olho no deputado (≈ 38 s)
+## Slide 6 · Meu portfólio em React (≈ 38 s)
 
 *[Aponte para as três telas, uma de cada vez.]*
 
-> Juntando tudo, criei o **De olho no deputado**. Os gastos da cota parlamentar são públicos, mas
-> difíceis de ler. No app, a pessoa escolhe o estado e o deputado e vê quanto ele gastou no ano, mês a
-> mês, em quê e se está acima da média do estado. Os **componentes** montam os cards e os gráficos; o
-> **estado** guarda os filtros e quem a pessoa acompanha; e um **efeito** busca os dados na API da
-> Câmara. O cuidado: a API limita os pedidos, então uso uma fila com nova tentativa e cancelo a busca
-> antiga.
+> Juntando tudo, reescrevi em React o meu **portfólio**, que eu tinha prototipado no Figma. Ele reúne meus projetos num só lugar, inclusive os de código fechado. Os **componentes** montam cada seção e cada card; o **estado** guarda o filtro, o projeto aberto no detalhe e o que se digita no formulário; e um **efeito** busca meus repositórios na API do GitHub. O cuidado: a API limita as consultas, então a tela trata carregando, erro, vazio e sucesso.
 
-*[Só se sobrar tempo, abra o app e diga enquanto clica: "Escolho o Piauí, abro um deputado e comparo com o estado".]*
+*[Só se sobrar tempo, abra o site e diga enquanto clica: "Filtro por n8n e abro um projeto".]*
 
-*[Se a internet falhar: "A API precisa de rede; aqui estão as telas reais" e fique nos prints.]*
+*[Se a internet falhar: "Só a atividade do GitHub depende de rede; aqui estão as telas reais" e fique nos prints.]*
 
 ## Slide 7 · Encerramento (≈ 10 s)
 
 > Resumindo: componentes montam a tela, o estado a mantém viva e os efeitos a conectam ao mundo.
 > Obrigado! Fico à disposição para as perguntas.
 
-*[Aponte para o QR e acrescente: "O QR code leva ao app no ar". Ele abre https://enzofrazao.github.io/ads-2-semestre/de-olho-no-deputado/]*
+*[Aponte para o QR e acrescente: "O QR code leva ao portfólio no ar". Ele abre https://enzofrazao.github.io/ads-2-semestre/portfolio/]*

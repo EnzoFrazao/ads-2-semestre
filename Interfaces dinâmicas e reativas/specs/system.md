@@ -1,6 +1,6 @@
 # Sistema implementado
 
-**Última verificação:** 2026-12-07
+**Última verificação:** 2026-12-17
 **Referência:** `working-tree`
 
 ## Finalidade e unidade executável
@@ -19,7 +19,6 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 | `entrega7-projeto-parcial` | 7 (Sem. 14) | Esqueleto do projeto final, Context API (tema) |
 | `entrega8-projeto-final-deploy` | 8 (Sem. 15/16) | Projeto final completo, pronto para deploy |
 | `portfolio-react` | Portfólio | Página única do portfólio do Figma, sem roteador |
-| `pin-de-olho-no-deputado` | Pin TechX (slide 6) | Gastos da cota parlamentar, API da Câmara |
 
 `pin-techx-apresentacao/` guarda o material da defesa (fala, perguntas, PDF e Word); não é código.
 
@@ -43,19 +42,13 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 - Entregas 6, 7 e 8 chamam a PokéAPI (`https://pokeapi.co/api/v2`) direto do navegador; a chamada
   fica em `src/services/`.
 - A entrega 8 evolui a 7 (mesma base, copiada): ela acrescenta detalhes, busca, paginação e favoritos.
-- `pin-de-olho-no-deputado` chama a API de Dados Abertos da Câmara
-  (`https://dadosabertos.camara.leg.br/api/v2`) por `src/services/camara.js`, com fila de 3 requisições
-  e novas tentativas (a API responde 429 sem CORS). Mesma stack da entrega 8, sem tema escuro.
-
 - O portfólio chama a API do GitHub (`/users/EnzoFrazao/repos`, sem token) em `src/services/github.js`;
   HTTP 403 (limite de 60/h por IP) vira mensagem de erro na seção.
 
 ## Estado, persistência e integrações
 
-- `localStorage`: tema (`tema`) nas entregas 7 e 8; favoritos (`favoritos`) na 8; deputados acompanhados
-  (`de-olho:acompanhados`) no projeto do Pin.
-- Context API: `ThemeContext`/`ThemeProvider` (7 e 8), `FavoritesContext`/`FavoritesProvider` (8),
-  `AcompanhadosContext`/`AcompanhadosProvider` (Pin).
+- `localStorage`: tema (`tema`) nas entregas 7 e 8; favoritos (`favoritos`) na 8.
+- Context API: `ThemeContext`/`ThemeProvider` (7 e 8), `FavoritesContext`/`FavoritesProvider` (8).
 - Não há backend, autenticação nem banco.
 
 ## Deploy
@@ -63,10 +56,6 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 - A entrega 8 está publicada na Netlify (https://pokedex-ads-interfaces.netlify.app), por deploy
   manual da pasta `dist` com a Netlify CLI. Não há integração contínua: um novo deploy exige
   `npm run build` e `netlify deploy --prod --dir dist`.
-- `pin-de-olho-no-deputado` está no GitHub Pages (https://enzofrazao.github.io/ads-2-semestre/de-olho-no-deputado/), publicado pelo
-  `.github/workflows/ci-cd.yml` a cada push na `main` (testes, lint e build com
-  `--base=/ads-2-semestre/de-olho-no-deputado/`). `github-pages-404.html` vira o `404.html` da raiz do
-  site e devolve as rotas do app (`?rota=`), restauradas em `src/main.jsx`.
 - O portfólio vai ao GitHub Pages em `/ads-2-semestre/portfolio/` pelo workflow `.github/workflows/ci-cd.yml`
   (`npm ci`, `test`, `lint` e `build --base=/ads-2-semestre/portfolio/`). Página única: não precisa de
   fallback de SPA.
@@ -75,5 +64,5 @@ Oito projetos React independentes, um por entrega, cada um numa pasta `entregaN-
 
 ## Restrições e lacunas
 
-- Entregas sem testes automatizados; o projeto do Pin testa só as funções puras (ver `testing.md`).
+- Entregas sem testes automatizados; o portfólio testa só as funções puras (ver `testing.md`).
 - `node_modules/` e `dist/` não são versionados.

@@ -44,8 +44,8 @@ projeto, desafio e reflexão respondida no `README.md`. Todas vencem em 2026-12-
 
 - Entregas 1 a 8: código escrito, `build` e `lint` limpos, comportamento conferido manualmente.
 - Entrega 8: publicada na Netlify em https://pokedex-ads-interfaces.netlify.app (2026-12-01).
-- Portfólio (`portfolio-react/`): implementado em 2026-12-08; `npm test`, `build` e `lint` limpos. Publicação
-  em https://enzofrazao.github.io/ads-2-semestre/portfolio/ depende do merge na `main`.
+- Portfólio (`portfolio-react/`): implementado em 2026-12-08; `npm test`, `build` e `lint` limpos. No ar em
+  https://enzofrazao.github.io/ads-2-semestre/portfolio/ e apresentado no Pin TechX.
 - O envio dos links no EAD é feito pelo aluno/assistente fora do repositório; este documento não
   registra o status de envio.
 
