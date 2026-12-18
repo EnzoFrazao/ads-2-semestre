@@ -16,3 +16,7 @@
 - O projeto vira a OxyCantina: cafeteria que entrega só no Oxygeni Hub, com fotos reais (Unsplash),
   campo "Entregar em" (Sala Incode, Sala Alpha, Casulo, Apple Lab, Reset) e novo caminho no Pages,
   `/oxycantina/`. Testes passaram de 32 para 45.
+
+## 2026-12-18 — fim do semestre
+
+- Sites retirados do ar, a pedido do aluno: o app. O código continua no repositório.

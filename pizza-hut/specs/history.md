@@ -28,3 +28,7 @@
 ## 2026-12-03 — CMV em reais
 
 - O CMV passou a aparecer em percentual e em reais no painel, nos sinais, no resumo do dia, no Chef Hut e no CSV.
+
+## 2026-12-18 — fim do semestre
+
+- Sites retirados do ar, a pedido do aluno: o protótipo. O código continua no repositório.

@@ -9,12 +9,6 @@ sem frameworks e sem dependências.
 - Forma de receber: retirada no balcão ou **entrega**. Na entrega aparece o campo "Entregar em", com os
   locais do Hub: Sala Incode, Sala Alpha, Casulo, Apple Lab e Reset.
 
-## No ar
-
-https://enzofrazao.github.io/ads-2-semestre/oxycantina/
-
-Publicado pelo GitHub Pages quando a pasta muda na `main` (workflow `.github/workflows/ci-cd.yml`).
-
 ## Como rodar
 
 - Abra `index.html` no navegador, ou

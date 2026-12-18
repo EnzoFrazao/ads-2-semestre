@@ -4,7 +4,7 @@ Aplicação React completa da disciplina **Desenvolvimento de Interfaces Dinâmi
 (ADS, 2º semestre): busca, listagem paginada, detalhes e favoritos de Pokémons, com dados da
 [PokéAPI](https://pokeapi.co/).
 
-> 🔗 **Deploy (Netlify):** https://pokedex-ads-interfaces.netlify.app
+> 🔗 **Deploy:** ficou na Netlify durante o semestre e foi retirado do ar em 18/12/2026
 > 📁 **Código:** esta pasta do repositório (`Interfaces dinâmicas e reativas/entrega8-projeto-final-deploy`)
 
 ## Prints
@@ -62,7 +62,7 @@ npm run preview    # serve o build de produção
 
 ## Deploy
 
-Publicado na **Netlify** com a CLI: `npm run build` e `netlify deploy --prod --dir dist`. O mesmo
+Foi publicado na **Netlify** com a CLI (fora do ar desde 18/12/2026): `npm run build` e `netlify deploy --prod --dir dist`. O mesmo
 projeto também roda na Vercel: o projeto vive numa subpasta do repositório de estudos, então o
 **Root Directory** é `Interfaces dinâmicas e reativas/entrega8-projeto-final-deploy` (preset Vite,
 build `npm run build`, saída `dist`).

@@ -1,4 +1,4 @@
-name: CI/CD - Painel de deploy
+name: CI - Testes e builds
 
 on:
   push:
@@ -14,6 +14,7 @@ on:
 permissions:
   contents: read
 
+# O deploy no GitHub Pages foi removido no fim do semestre (18/12/2026); ficam os testes e builds.
 jobs:
   test:
     name: Testes
@@ -28,53 +29,18 @@ jobs:
           node-version: 22
       - run: npm test
       - run: npm run build
-      # O protótipo do painel de BI é publicado na subpasta /pizza-hut/ do mesmo site.
       - name: Build do protótipo Pizza Hut
         working-directory: pizza-hut
         run: |
           npm ci
-          npm run build -- --base=/ads-2-semestre/pizza-hut/
-      - name: Junta o protótipo ao site
-        working-directory: .
-        run: cp -r pizza-hut/dist atividade-ci-cd/dist/pizza-hut
-      # OxyCantina (HTML, CSS e JS puros) é publicada na subpasta /oxycantina/ do mesmo site.
+          npm run build
       - name: Testes da OxyCantina
         working-directory: Desenvolvimento para Web/pin-cardapio-carrinho
         run: npm test
-      - name: Junta a OxyCantina ao site
-        working-directory: Desenvolvimento para Web/pin-cardapio-carrinho
-        run: |
-          mkdir -p ../../atividade-ci-cd/dist/oxycantina
-          cp index.html style.css dados.js logica.js app.js ../../atividade-ci-cd/dist/oxycantina/
-          cp -r fotos ../../atividade-ci-cd/dist/oxycantina/fotos
-      # Portfólio em React (Interfaces dinâmicas e reativas) é publicado na subpasta /portfolio/.
       - name: Testes, lint e build do portfólio React
         working-directory: Interfaces dinâmicas e reativas/portfolio-react
         run: |
           npm ci
           npm test
           npm run lint
-          npm run build -- --base=/ads-2-semestre/portfolio/
-      - name: Junta o portfólio ao site
-        working-directory: .
-        run: cp -r "Interfaces dinâmicas e reativas/portfolio-react/dist" atividade-ci-cd/dist/portfolio
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: atividade-ci-cd/dist
-
-  deploy:
-    name: Deploy (GitHub Pages)
-    needs: test
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: true
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          npm run build

@@ -14,7 +14,7 @@ npm run dev
 
 Abra http://localhost:5173. Para pular a abertura animada, use http://localhost:5173/?skip.
 
-Publicado no GitHub Pages: https://enzofrazao.github.io/ads-2-semestre/pizza-hut/ (o workflow `.github/workflows/ci-cd.yml` constrói com `--base=/ads-2-semestre/pizza-hut/` e junta ao site da atividade de CI/CD).
+O protótipo ficou no GitHub Pages até 18/12/2026 e não está mais publicado. O workflow `.github/workflows/ci-cd.yml` continua conferindo o build.
 
 Build de produção: `npm run build` (saída em `dist/`) e `npm run preview`.
 

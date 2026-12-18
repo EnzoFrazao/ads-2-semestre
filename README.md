@@ -21,7 +21,7 @@ disciplina é uma pasta, e cada entrega é uma subpasta `entregaN-tema/` ou `des
 |---|---|---|
 | [**techX: banco digital**](Design%20de%20Experi%C3%AAncia%20e%20Prototipa%C3%A7%C3%A3o/entrega2-prototipo/) | Protótipo mobile com 13 telas: saldo, extrato com filtros, Pix de ponta a ponta com comprovante, cartões e notificações. Começou como wireframe do Figma Make e foi reescrito com rotas, tipos, estados de carregamento e design system | React 18, TypeScript, Vite, Tailwind 4 |
 | [**User flow do Pix**](Design%20de%20Experi%C3%AAncia%20e%20Prototipa%C3%A7%C3%A3o/entrega1-userflow/) | Fluxo de login e envio de Pix com os pontos de decisão (senha, chave, saldo e aprovação) e os caminhos de erro | FigJam, SVG |
-| [**Portfólio pessoal**](Interfaces%20din%C3%A2micas%20e%20reativas/portfolio-react/) | Página única com estética de terminal, prototipada no Figma e reescrita em React: filtro de projetos, modal, repositórios da API do GitHub e contato validado. [No ar](https://enzofrazao.github.io/ads-2-semestre/portfolio/) | React 19, Vite, Tailwind 3, API do GitHub |
+| [**Portfólio pessoal**](Interfaces%20din%C3%A2micas%20e%20reativas/portfolio-react/) | Página única com estética de terminal, prototipada no Figma e reescrita em React: filtro de projetos, modal, repositórios da API do GitHub e contato validado. | React 19, Vite, Tailwind 3, API do GitHub |
 | [**Sistema bancário em POO**](Desenvolvimento%20em%20Python/entrega6-poo-sistema-bancario/) | Herança, classe abstrata, `@property` com validação e polimorfismo, com diagrama de classes | Python |
 | [**CEP e Pokédex assíncronos**](Desenvolvimento%20para%20Web/entrega5-apis-assincronismo/) | `fetch` + `async/await` com os quatro estados de tela, timeout e proteção contra XSS | JavaScript, ViaCEP, PokéAPI |
 
@@ -63,7 +63,7 @@ portfólio pessoal reescrito em React com o conteúdo da disciplina.
 | [entrega6-consumo-api-pokeapi](Interfaces%20din%C3%A2micas%20e%20reativas/entrega6-consumo-api-pokeapi/) | Consumo de API | PokéAPI com carregando, erro, sucesso e vazio |
 | [entrega7-projeto-parcial](Interfaces%20din%C3%A2micas%20e%20reativas/entrega7-projeto-parcial/) | Arquitetura | Esqueleto do projeto final com serviço de API e tema via Context |
 | [entrega8-projeto-final-deploy](Interfaces%20din%C3%A2micas%20e%20reativas/entrega8-projeto-final-deploy/) | Projeto final | Pokédex com busca, detalhes, favoritos e tema, pronta para deploy |
-| [portfolio-react](Interfaces%20din%C3%A2micas%20e%20reativas/portfolio-react/) | Portfólio | O portfólio do Figma em React: filtro, modal, API do GitHub e formulário validado, [no ar](https://enzofrazao.github.io/ads-2-semestre/portfolio/) |
+| [portfolio-react](Interfaces%20din%C3%A2micas%20e%20reativas/portfolio-react/) | Portfólio | O portfólio do Figma em React: filtro, modal, API do GitHub e formulário validado |
 
 ## Design de Experiência e Prototipação
 

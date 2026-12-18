@@ -53,14 +53,10 @@ O material da defesa do PIN (slides e Word) fica fora do repositório.
 
 ## Deploy
 
-- A entrega 8 está publicada na Netlify (https://pokedex-ads-interfaces.netlify.app), por deploy
-  manual da pasta `dist` com a Netlify CLI. Não há integração contínua: um novo deploy exige
-  `npm run build` e `netlify deploy --prod --dir dist`.
-- O portfólio vai ao GitHub Pages em `/ads-2-semestre/portfolio/` pelo workflow `.github/workflows/ci-cd.yml`
-  (`npm ci`, `test`, `lint` e `build --base=/ads-2-semestre/portfolio/`). Página única: não precisa de
-  fallback de SPA.
-- Fallback de SPA: `public/_redirects` (Netlify, em uso) e `vercel.json` (Vercel, alternativa; o
-  Root Directory seria a pasta da entrega 8).
+- Nada está publicado desde 2026-12-18. A entrega 8 ficava na Netlify e o portfólio no GitHub Pages.
+- O workflow `.github/workflows/ci-cd.yml` roda `npm ci`, `test`, `lint` e `build` do portfólio, sem deploy.
+- Fallback de SPA da entrega 8, para um novo deploy: `public/_redirects` (Netlify) e `vercel.json`
+  (Vercel; o Root Directory seria a pasta da entrega 8).
 
 ## Restrições e lacunas
 

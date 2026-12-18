@@ -25,3 +25,7 @@
 
 - O slide 6, a fala e as perguntas passaram a ser sobre `portfolio-react/`.
 - O De olho no deputado (projeto anterior do Pin) foi removido do repositório e do GitHub Pages, a pedido do aluno.
+
+## 2026-12-18 — fim do semestre
+
+- Sites retirados do ar, a pedido do aluno: a entrega 8 (Netlify) e o portfólio (GitHub Pages). O código continua no repositório.

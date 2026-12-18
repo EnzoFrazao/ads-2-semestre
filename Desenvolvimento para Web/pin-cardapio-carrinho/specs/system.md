@@ -32,12 +32,8 @@ DOM nem `localStorage`: recebe dados e devolve dados novos, sem alterar os de en
 
 ## Publicação
 
-- O app vai ao ar em `https://enzofrazao.github.io/ads-2-semestre/oxycantina/` pelo GitHub Pages;
-- o workflow compartilhado `.github/workflows/ci-cd.yml` roda `npm test` do app e copia só
-  `index.html`, `style.css`, `dados.js`, `logica.js`, `app.js` e `fotos/` para `/oxycantina/` do site;
-- o Pages substitui o site inteiro a cada deploy; por isso o app entra nesse workflow, e não em
-  um workflow próprio, que apagaria o painel e o protótipo Pizza Hut já publicados;
-- o deploy acontece no push em `main` que altera a pasta do app.
+- O app não está publicado: ficou no GitHub Pages até 2026-12-18, quando o semestre acabou;
+- o workflow `.github/workflows/ci-cd.yml` só roda `npm test` do app.
 
 ## Restrições e lacunas
 

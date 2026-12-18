@@ -4,8 +4,6 @@ Meu portfólio pessoal, prototipado no Figma e reescrito em React com o conteúd
 **Desenvolvimento de Interfaces Dinâmicas e Reativas**. É uma página única: apresentação, habilidades,
 projetos (com filtro e detalhe), atividade recente no GitHub, experiência e contato.
 
-**No ar:** https://enzofrazao.github.io/ads-2-semestre/portfolio/
-
 **Protótipo no Figma:** https://pic-bliss-16822046.figma.site
 ([entrega de UX](../../Design%20de%20Experi%C3%AAncia%20e%20Prototipa%C3%A7%C3%A3o/entrega3-portfolio/))
 
@@ -26,7 +24,7 @@ projetos (com filtro e detalhe), atividade recente no GitHub, experiência e con
 - Fontes Orbitron, Inter e JetBrains Mono autohospedadas (`@fontsource-variable`)
 - **API pública do GitHub** (sem chave) para a seção de atividade
 - `oxlint` para o lint e `node:test` para os testes das funções puras
-- Publicação no **GitHub Pages** pelo workflow [`ci-cd.yml`](../../.github/workflows/ci-cd.yml)
+- Testes, lint e build no workflow [`ci-cd.yml`](../../.github/workflows/ci-cd.yml); ficou no **GitHub Pages** até 18/12/2026
 
 ## Como rodar
 
@@ -77,7 +75,7 @@ src/
 | Camada de serviço | `services/github.js` trata `response.ok` e o limite de consultas (HTTP 403) |
 | Dados separados da interface | `src/data/` + `data/projetos.test.js` (todo projeto tem link ou é marcado como código fechado) |
 | Ativos importados | `import logo from '../../assets/logo.svg'` em `Navbar.jsx` e `Footer.jsx`; fontes via `@fontsource` |
-| Build e deploy | `npm run build -- --base=/ads-2-semestre/portfolio/` no GitHub Actions, publicado no Pages |
+| Build e deploy | `npm run build -- --base=/ads-2-semestre/portfolio/` no GitHub Actions, publicado no Pages durante o semestre |
 
 ## Decisões
 

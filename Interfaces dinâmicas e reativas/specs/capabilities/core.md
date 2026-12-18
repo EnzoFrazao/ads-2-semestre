@@ -31,7 +31,7 @@ projeto, desafio e reflexão respondida no `README.md`. Todas vencem em 2026-12-
 | 5 | Mínimo 3 rotas; NavBar responsiva com `NavLink`; `Outlet`; rota `/item/:id` com `useParams` |
 | 6 | API pública com estados carregando, erro, sucesso e vazio (404) com botão "Limpar" |
 | 7 | Estrutura `components`, `pages`, `services`, `contexts`, `hooks`; Router com Layout; 3 páginas; serviço de API; `ThemeContext` salvo no `localStorage` |
-| Portfólio | Página única do portfólio do Figma em React, só com conteúdo do semestre; filtro, modal, API do GitHub com 4 estados e formulário validado; publicada no GitHub Pages ([design](../changes/2026-12-07-portfolio-react.md)) |
+| Portfólio | Página única do portfólio do Figma em React, só com conteúdo do semestre; filtro, modal, API do GitHub com 4 estados e formulário validado ([design](../changes/2026-12-07-portfolio-react.md)) |
 | 8 | Build de produção limpo; deploy na Vercel/Netlify com SPA fallback; README com prints (desktop e mobile), tecnologias, como rodar e link do deploy; link do deploy na entrega |
 
 ## Invariantes e regras de negócio
@@ -43,9 +43,9 @@ projeto, desafio e reflexão respondida no `README.md`. Todas vencem em 2026-12-
 ## Estado atual e lacunas
 
 - Entregas 1 a 8: código escrito, `build` e `lint` limpos, comportamento conferido manualmente.
-- Entrega 8: publicada na Netlify em https://pokedex-ads-interfaces.netlify.app (2026-12-01).
-- Portfólio (`portfolio-react/`): implementado em 2026-12-08; `npm test`, `build` e `lint` limpos. No ar em
-  https://enzofrazao.github.io/ads-2-semestre/portfolio/ e apresentado no Pin TechX.
+- Entrega 8: ficou publicada na Netlify de 2026-12-01 a 2026-12-18; fora do ar desde então.
+- Portfólio (`portfolio-react/`): implementado em 2026-12-08; `npm test`, `build` e `lint` limpos.
+  Apresentado no Pin TechX; ficou no GitHub Pages até 2026-12-18.
 - O envio dos links no EAD é feito pelo aluno/assistente fora do repositório; este documento não
   registra o status de envio.
 
