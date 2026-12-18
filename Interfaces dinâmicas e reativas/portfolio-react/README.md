@@ -4,7 +4,7 @@ Meu portfólio pessoal, prototipado no Figma e reescrito em React com o conteúd
 **Desenvolvimento de Interfaces Dinâmicas e Reativas**. É uma página única: apresentação, habilidades,
 projetos (com filtro e detalhe), atividade recente no GitHub, experiência e contato.
 
-**Protótipo no Figma:** https://pic-bliss-16822046.figma.site
+**Protótipo no Figma:** fora do ar desde 18/12/2026
 ([entrega de UX](../../Design%20de%20Experi%C3%AAncia%20e%20Prototipa%C3%A7%C3%A3o/entrega3-portfolio/))
 
 ![Portfólio no desktop](docs/prints/desktop.png)

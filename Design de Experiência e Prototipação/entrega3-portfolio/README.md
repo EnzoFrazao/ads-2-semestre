@@ -21,7 +21,7 @@ portfólio pessoal.
 
 ## Link do Figma
 
-**[Portfólio — Enzo Frazao (Figma Make)](https://pic-bliss-16822046.figma.site)**
+O protótipo ficou publicado pelo Figma Make até 18/12/2026 e não está mais no ar.
 
 ## 1. Apresentação
 
